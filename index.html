@@ -378,7 +378,7 @@ function isPlanTime(date, start) {
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', 2200); }
 
 const EXCLUDE_NOTICE = 'お店の届けがないと、役所や税務署がすぐには把握しないことも多いですが、法律上この収入は扶養の判定に入ります。外した分も入れて扶養の基準を超えると、家族（親など）の扶養控除などが減ったりなくなったりして、家族があとから税金を払い直すことや、健康保険の扶養から外れることがあります。外すかどうかはご自身で判断し、くわしくは税務署などに確かめてください。';
-const S = { page: 'status', tab: 'month', year: null, month: null, init: null, status: {}, editShift: null, editPlan: null, editPayslip: null, editWp: null, calYm: null, cal: {}, patterns: null, feed: null, bulk: null, back: '' };
+const S = { page: 'status', tab: 'month', year: null, month: null, init: null, status: {}, editShift: null, editPlan: null, editPayslip: null, editWp: null, calYm: null, cal: {}, patterns: null, feed: null, bulk: null, back: '', statusLoading: {}, calLoading: {}, gen: 0 };
 const LIFF = window.__MOCK__ ? window.__MOCK__.liff : window.liff;
 
 async function api(name, data) {
@@ -393,10 +393,28 @@ async function api(name, data) {
 }
 
 async function loadStatus(year, force) {
-  if (!S.status[year] || force) S.status[year] = await api('status', { year });
-  return S.status[year];
+  if (S.status[year] && !force) return S.status[year];
+  if (S.statusLoading[year]) return S.statusLoading[year];
+  const gen = S.gen;
+  const pending = api('status', { year }).then(st => {
+    if (S.gen === gen) S.status[year] = st;
+    return st;
+  }).finally(() => { if (S.statusLoading[year] === pending) delete S.statusLoading[year]; });
+  S.statusLoading[year] = pending;
+  return pending;
 }
-function invalidate() { S.status = {}; S.cal = {}; S.patterns = null; }
+async function loadCalMonth(ym) {
+  if (S.cal[ym]) return Promise.resolve(S.cal[ym]);
+  if (S.calLoading[ym]) return S.calLoading[ym];
+  const gen = S.gen;
+  const pending = api('calendarMonth', { ym }).then(cal => {
+    if (S.gen === gen) S.cal[ym] = cal;
+    return cal;
+  }).finally(() => { if (S.calLoading[ym] === pending) delete S.calLoading[ym]; });
+  S.calLoading[ym] = pending;
+  return pending;
+}
+function invalidate() { S.status = {}; S.cal = {}; S.patterns = null; S.statusLoading = {}; S.calLoading = {}; S.gen++; }
 
 function go(page, opts) {
   S.page = page;
@@ -796,14 +814,25 @@ async function loadPatterns() { if (!S.patterns) S.patterns = (await api('patter
 function bulkPick() { return S.bulk.pick === 'custom' ? S.bulk.custom : wpPatterns(S.bulk.workplaceId).find(p => p.patternId === S.bulk.pick); }
 function bulkAllowed(date, cal) { const p = bulkPick(); return date.slice(0, 7) <= cal.range.max && isPlanTime(date, p ? p.start : ''); }
 function bulkLabel(v) { const p = v.patternId && (S.patterns || []).find(p => p.patternId === v.patternId); return p ? p.name : v.custom.start; }
+function calMoneyInner(ym, st) {
+  const month = Number(ym.slice(5, 7));
+  const mp = st && st.months[month - 1].plan, yp = st && st.yearly.plan;
+  return '<span><small>この月 予定どおり働くと</small><b>' + (st === undefined ? '計算中…' : mp ? yen(mp.ifWorked) : '-') + '</b></span><span><small>' + (yp && yp.over > 0 ? '目標を' : '目標まで あと') + '</small><b>' + (st === undefined ? '計算中…' : yp ? yen(yp.over > 0 ? yp.over : yp.remaining) + (yp.over > 0 ? ' 超えます' : '') : '-') + '</b></span><span>›</span>';
+}
+function prefetchCalMonths(ym, range) {
+  const [y, m] = ym.split('-').map(Number);
+  for (const delta of [-1, 1]) {
+    const next = calDate(new Date(y, m - 1 + delta, 1)).slice(0, 7);
+    if (next >= range.min && next <= range.max && !S.cal[next] && !S.calLoading[next]) loadCalMonth(next).catch(() => {});
+  }
+}
 function calendarView(cal, st) {
   const prefs = calPrefs();
   const [year, month] = cal.ym.split('-').map(Number), first = new Date(year, month - 1, 1);
-  const mp = st && st.months[month - 1].plan, yp = st && st.yearly.plan;
   let html = '<div class="top"><div class="top-row">' + (S.bulk ? '<button class="icon-btn" id="bulk-close">×</button>' : '') + '<div class="top-title" id="cal-title">' + (S.bulk ? 'まとめて入れる' : 'カレンダー') + '</div></div></div>' +
     '<div class="cal-month"><button class="icon-btn" id="cal-prev"' + (cal.ym <= cal.range.min ? ' disabled' : '') + '>‹</button><b>' + year + '年' + month + '月</b><button class="icon-btn" id="cal-next"' + (cal.ym >= cal.range.max ? ' disabled' : '') + '>›</button></div>';
   if (S.bulk) html += bulkHeadHtml();
-  else html += '<button class="cal-money" id="cal-money"><span><small>この月 予定どおり働くと</small><b>' + (mp ? yen(mp.ifWorked) : '-') + '</b></span><span><small>' + (yp && yp.over > 0 ? '目標を' : '目標まで あと') + '</small><b>' + (yp ? yen(yp.over > 0 ? yp.over : yp.remaining) + (yp.over > 0 ? ' 超えます' : '') : '-') + '</b></span><span>›</span></button>';
+  else html += '<button class="cal-money" id="cal-money">' + calMoneyInner(cal.ym, st) + '</button>';
   html += '<div class="cal-view"><div class="seg seg-sm" id="cal-view">' + Object.keys(CAL_VIEW_LABELS).map(view => '<button data-cal-view="' + view + '"' + (prefs.view === view ? ' class="on"' : '') + '>' + esc(CAL_VIEW_LABELS[view]) + '</button>').join('') + '</div></div>';
   html += '<div class="cal-grid">' + [...'日月火水木金土'].map((d, i) => '<div class="cal-week ' + (i === 0 ? 'cal-red' : i === 6 ? 'cal-blue' : '') + '">' + d + '</div>').join('');
   const cells = Math.ceil((first.getDay() + new Date(year, month, 0).getDate()) / 7) * 7;
@@ -852,7 +881,7 @@ async function openCalendarItem(p) {
 }
 async function deleteCalendarPlan(date) {
   if (!confirm('この予定を消しますか？')) return;
-  try { const p = calItems(date).find(p => p.type === '予定'); await api('deletePlan', { planId: p.id }); invalidate(); toast('予定を消しました'); await renderCalendar(); }
+  try { const p = calItems(date).find(p => p.type === '予定'); const r = await api('deletePlan', { planId: p.id, calendarYm: S.calYm }); invalidate(); if (r.calendar) S.cal[r.calendar.ym] = r.calendar; toast('予定を消しました'); await renderCalendar(); }
   catch (e) { toast(e.message); }
 }
 function openCalendarDay(date) {
@@ -864,9 +893,11 @@ function openCalendarDay(date) {
 async function renderCalendar() {
   const ym = S.calYm || (S.calYm = S.init.today.slice(0, 7));
   if (!S.cal[ym]) loading();
-  const [cal, st] = await Promise.all([S.cal[ym] ? Promise.resolve(S.cal[ym]) : api('calendarMonth', { ym }), loadStatus(Number(ym.slice(0, 4))).catch(() => null)]);
-  S.cal[ym] = cal;
+  const gen = S.gen, year = Number(ym.slice(0, 4));
+  const statusP = loadStatus(year).catch(() => null);
+  const cal = await loadCalMonth(ym);
   if (S.page !== 'calendar' || S.calYm !== ym) return;
+  const st = S.status[year];
   app.innerHTML = calendarView(cal, st);
   calShrinkOverflow();
   app.querySelectorAll('[data-cal-view]').forEach(el => el.onclick = () => { setCalPrefs({ ...calPrefs(), view: el.dataset.calView }); return renderCalendar(); });
@@ -877,6 +908,11 @@ async function renderCalendar() {
   if ($('#cal-feed')) $('#cal-feed').onclick = () => { go('settings'); $('#calfeed').scrollIntoView(); };
   if ($('#bulk-open')) $('#bulk-open').onclick = openBulk;
   if (S.bulk) { bindBulk(); scheduleBulkPreview(); }
+  prefetchCalMonths(ym, cal.range);
+  if (st === undefined) {
+    const loaded = await statusP;
+    if (S.page === 'calendar' && S.calYm === ym && S.gen === gen && $('#cal-money')) $('#cal-money').innerHTML = calMoneyInner(ym, loaded);
+  }
 }
 
 /* ====== まとめて入れる ====== */
@@ -911,7 +947,7 @@ function scheduleBulkPreview() {
   bulkTimer = setTimeout(async () => {
     try { const r = await api('previewPlans', data); if (revision === bulkRevision && S.bulk === b && S.page === 'calendar' && $('#bulk-summary')) $('#bulk-summary').innerHTML = bulkSummaryHtml(r); }
     catch (e) { if (revision === bulkRevision && S.bulk === b && S.page === 'calendar' && $('#bulk-summary')) $('#bulk-summary').innerHTML = bulkSummaryHtml(null, e.message); }
-  }, 350);
+  }, 1000);
 }
 function writeBulkDay(date) {
   const b = S.bulk, p = bulkPick();
@@ -973,7 +1009,7 @@ async function saveBulk(onConflict) {
       Object.keys(b.days).forEach(date => { const v = b.days[date].custom; if (v && v.start === c.start && v.end === c.end && String(v.breakMin) === String(c.breakMin)) b.days[date] = { patternId: p.patternId }; });
       c.register = false;
     }
-    const data = { workplaceId: b.workplaceId, items: bulkItems() };
+    const data = { workplaceId: b.workplaceId, items: bulkItems(), calendarYm: S.calYm };
     if (onConflict) data.onConflict = onConflict;
     const r = await api('savePlans', data);
     if (r.conflicts && r.conflicts.length) {
@@ -984,7 +1020,7 @@ async function saveBulk(onConflict) {
       });
       return;
     }
-    invalidate(); toast('予定に保存しました（' + r.saved + '日分）'); S.bulk = null; clearTimeout(bulkTimer); ++bulkRevision; await renderCalendar();
+    invalidate(); if (r.calendar) S.cal[r.calendar.ym] = r.calendar; toast('予定に保存しました（' + r.saved + '日分）'); S.bulk = null; clearTimeout(bulkTimer); ++bulkRevision; await renderCalendar();
   } catch (e) { toast(e.message); }
 }
 
@@ -1122,6 +1158,7 @@ async function renderInput() {
     const payload = Object.assign({}, v, { planId: mode === 'plan' ? s.planId : '',
       patternName: mode === 'plan' && v.start === s.origStart && v.end === s.origEnd ? s.patternName : '' });
     delete payload.excluded; delete payload.shiftId;
+    payload.calendarYm = v.date.slice(0, 7);
     if (onConflict) payload.onConflict = onConflict;
     const r = await api('savePlan', payload);
     if (r.conflicts && r.conflicts.length) {
@@ -1141,7 +1178,7 @@ async function renderInput() {
       $('#f-cancel').onclick = () => { $('#f-conflict').hidden = true; };
       return;
     }
-    invalidate(); toast('予定に保存しました'); S.editPlan = null;
+    invalidate(); if (r.calendar) S.cal[r.calendar.ym] = r.calendar; toast('予定に保存しました'); S.editPlan = null;
     returnToCalendar(v.date);
   };
   $('#f-save').onclick = async () => {
@@ -1149,8 +1186,10 @@ async function renderInput() {
     try {
       if (!validateTimeFields(['f-start', 'f-end'])) throw new Error('時刻の入れ方を確かめてください');
       if (applyMode()) { await savePlan(val()); return; }
-      const r = await api('saveShift', val());
-      invalidate(); toast('保存しました（' + yen(r.pay) + '）');
+      const payload = val();
+      if (S.back === 'calendar') payload.calendarYm = payload.date.slice(0, 7);
+      const r = await api('saveShift', payload);
+      invalidate(); if (r.calendar) S.cal[r.calendar.ym] = r.calendar; toast('保存しました（' + yen(r.pay) + '）');
       const d = val().date;
       S.editShift = null;
       if (S.back === 'calendar') returnToCalendar(d);
@@ -1161,12 +1200,12 @@ async function renderInput() {
   if ($('#f-del')) $('#f-del').onclick = async () => {
     if (mode === 'plan') {
       if (!confirm('この予定を消しますか？')) return;
-      try { await api('deletePlan', { planId: s.planId }); invalidate(); toast('予定を消しました'); S.editPlan = null; returnToCalendar(s.date); }
+      try { const r = await api('deletePlan', { planId: s.planId, calendarYm: s.date.slice(0, 7) }); invalidate(); if (r.calendar) S.cal[r.calendar.ym] = r.calendar; toast('予定を消しました'); S.editPlan = null; returnToCalendar(s.date); }
       catch (e) { $('#f-err').textContent = e.message; }
       return;
     }
     if (!confirm('この勤務を削除しますか？')) return;
-    try { await api('deleteShift', { shiftId: s.shiftId }); invalidate(); toast('削除しました'); S.editShift = null; if (S.back === 'calendar') returnToCalendar(s.date); else go('edit'); }
+    try { const payload = { shiftId: s.shiftId }; if (S.back === 'calendar') payload.calendarYm = s.date.slice(0, 7); const r = await api('deleteShift', payload); invalidate(); if (r.calendar) S.cal[r.calendar.ym] = r.calendar; toast('削除しました'); S.editShift = null; if (S.back === 'calendar') returnToCalendar(s.date); else go('edit'); }
     catch (e) { $('#f-err').textContent = e.message; }
   };
 }
@@ -1329,11 +1368,6 @@ function renderSettings() {
     '<div class="chips" style="padding:8px 0 4px">' + [[1590000, '159万'], [1500000, '150万'], [1300000, '130万'], [1780000, '178万']].map(c => '<button class="chip" data-t="' + c[0] + '">' + c[1] + '</button>').join('') + '</div>' +
     '<div class="field"><label>交通費を含めて判定<span class="hint">社会保険の扶養などで使う場合はオン</span></label><label class="switch"><input type="checkbox" id="s-trans"' + (u.includeTransport ? ' checked' : '') + '><span></span></label></div>' +
     '<div class="err" id="s-err"></div><button class="btn btn-primary" id="s-save" style="margin-top:10px">保存する</button></div>' +
-    '<div class="section-title">カレンダーの表示</div><div class="card" style="margin-top:4px">' +
-    '<div class="field"><label>マスの出し方<span class="hint">カレンダーの上の切り替えと同じです</span></label></div><div class="seg" id="s-calview">' + Object.keys(CAL_VIEW_SETTING_LABELS).map(view => '<button data-s-calview="' + view + '"' + (prefs.view === view ? ' class="on"' : '') + '>' + esc(CAL_VIEW_SETTING_LABELS[view]) + '</button>').join('') + '</div>' +
-    '<div class="field"><label>入り時間を出す<span class="hint">カレンダーのマスに、勤務と予定の始まる時刻を出します</span></label><label class="switch"><input type="checkbox" id="s-caltime"' + (prefs.time ? ' checked' : '') + '><span></span></label></div>' +
-    '<p class="tiny muted">マスには、バイト先の名前の初めの4文字ほどが出ます。短い名前にすると見やすくなります</p><p class="tiny muted">この表示の設定は、このスマホにだけ保存されます</p></div>' +
-    '<div class="section-title" id="calfeed">カレンダーアプリに出す</div><div class="card" id="feed-card" style="margin-top:4px"><p class="tiny muted">読み込み中…</p></div>' +
     '<div class="section-title">バイト先</div><div class="card" style="margin-top:4px;padding:4px 14px">' +
     (wps.length ? wps.map(w => '<div class="list-row" data-wp="' + esc(w.workplaceId) + '"><div class="grow"><b>' + esc(w.name) + '</b> ' +
       (w.excluded ? '<span class="badge bdg-out">外した</span> ' : '') + (w.presetId ? '<span class="badge b-ok">プリセット</span> ' : '') + (w.active ? '' : '<span class="badge b-est">やめた</span>') +
@@ -1341,6 +1375,11 @@ function renderSettings() {
     '<div style="margin:12px;display:flex;flex-direction:column;gap:8px">' +
     '<button class="btn btn-line" id="s-add">ほかのバイト先を追加</button>' +
     '<button class="text-link" id="s-code-open">コードを入力</button></div>' +
+    '<div class="section-title">カレンダーの表示</div><div class="card" style="margin-top:4px">' +
+    '<div class="field"><label>マスの出し方<span class="hint">カレンダーの上の切り替えと同じです</span></label></div><div class="seg" id="s-calview">' + Object.keys(CAL_VIEW_SETTING_LABELS).map(view => '<button data-s-calview="' + view + '"' + (prefs.view === view ? ' class="on"' : '') + '>' + esc(CAL_VIEW_SETTING_LABELS[view]) + '</button>').join('') + '</div>' +
+    '<div class="field"><label>入り時間を出す<span class="hint">カレンダーのマスに、勤務と予定の始まる時刻を出します</span></label><label class="switch"><input type="checkbox" id="s-caltime"' + (prefs.time ? ' checked' : '') + '><span></span></label></div>' +
+    '<p class="tiny muted">マスには、バイト先の名前の初めの4文字ほどが出ます。短い名前にすると見やすくなります</p><p class="tiny muted">この表示の設定は、このスマホにだけ保存されます</p></div>' +
+    '<div class="section-title" id="calfeed">カレンダーアプリに出す</div><div class="card" id="feed-card" style="margin-top:4px"><p class="tiny muted">読み込み中…</p></div>' +
     '<div class="section-title">規約とデータ</div><div class="card" style="margin-top:4px;padding:4px 14px">' +
     '<div class="list-row" data-doc="terms"><div class="grow">利用規約</div><span class="chev">›</span></div>' +
     '<div class="list-row" data-doc="privacy"><div class="grow">プライバシーポリシー</div><span class="chev">›</span></div>' +
@@ -1564,12 +1603,14 @@ function renderWorkplaceForm() {
   try {
     await LIFF.init({ liffId: CONFIG.LIFF_ID });
     if (!LIFF.isLoggedIn()) { LIFF.login(); return; }
-    S.init = await api('init');
+    const q = new URLSearchParams(location.search);
+    const page = q.get('page');
+    const firstPage = ['calendar', 'status', 'input', 'edit', 'settings'].includes(page) ? page : 'calendar';
+    S.init = firstPage === 'calendar' ? await api('init', { withCalendar: true }) : await api('init');
+    if (S.init.calendar) { S.cal[S.init.calendar.ym] = S.init.calendar; delete S.init.calendar; }
     const t = S.init.today;
     S.calYm = t.slice(0, 7);
     S.year = Number(t.slice(0, 4)); S.month = Number(t.slice(5, 7));
-    const q = new URLSearchParams(location.search);
-    const page = q.get('page');
     go(['calendar', 'status', 'input', 'edit', 'settings'].includes(page) ? page : 'calendar');
   } catch (e) {
     app.innerHTML = '<div class="card"><b>起動できませんでした</b><p class="small muted">' + esc(e.message) + '</p><p class="tiny muted">LINEアプリから開いているか確認してください。</p></div>';
