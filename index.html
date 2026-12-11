@@ -126,11 +126,58 @@ table.t tr.total td{font-weight:700;border-bottom:0}
 .under{margin:2px 16px 0;text-align:center;font-size:12.5px;color:var(--sub);line-height:1.7}
 .under b{color:var(--ink)}
 .bdg-out{background:#EEF0F3;color:var(--ink)}
+
+/* カレンダーは375px幅でも7列に収める */
+.nav button{font-size:10.5px;white-space:nowrap}
+.cal-month{display:flex;align-items:center;justify-content:space-between;padding:4px 12px}
+.cal-money{display:flex;align-items:center;justify-content:space-between;gap:8px;width:calc(100% - 24px);margin:8px 12px 16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:left}
+.cal-money span{min-width:0}.cal-money small{display:block;font-size:10.5px;color:var(--sub)}.cal-money b{display:block;font-size:17px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 8px;border-top:1px solid var(--line);border-left:1px solid var(--line);background:var(--card)}
+.cal-week{text-align:center;padding:5px 0;font-size:12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cal-day{position:relative;min-width:0;min-height:64px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:3px 3px;background:var(--card);border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;align-self:stretch}
+.cal-number{display:block;width:24px;height:24px;line-height:24px;margin:0 auto 2px;font-size:12px;border-radius:50%}
+.cal-red{color:var(--red)}.cal-blue{color:#1A73E8}.cal-today{background:var(--green);color:white}.cal-out .cal-number{color:var(--mute)}
+.cal-disabled{background:#F1F2F4;color:var(--mute)}.cal-out{background:#F7F8F9}.cal-selected{background:var(--green-bg)}
+.cal-chip{display:block;border-radius:3px;padding:0 2px;margin:2px 0;font-size:11px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.cal-actual{background:var(--wp);border:1px solid var(--wp);color:white}.cal-plan{background:white;border:1px solid var(--wp);color:var(--wp)}.cal-picked{background:var(--green);color:white}
+.cal-alert{position:absolute;right:3px;top:1px;color:var(--red);font-weight:700}
+.cal-legend{margin:12px 12px 24px;line-height:2}.cal-legend span{display:inline-block;margin-right:10px}.cal-legend > div:not(.cal-legend-key) i{display:inline-block;width:9px;height:9px;margin-right:4px;border-radius:2px}
+.sheet{position:fixed;inset:0 0 calc(64px + env(safe-area-inset-bottom));z-index:15;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}.sheet-box{width:100%;max-width:560px;max-height:85%;overflow-y:auto;background:var(--card);border-radius:20px 20px 0 0;padding:8px 16px 20px}.sheet-box h3{margin:10px 0;font-size:17px}.sheet-box .btn{margin-top:10px}
+.sheet-handle{width:36px;height:4px;margin:0 auto 12px;background:var(--line);border-radius:4px}
+.day-dot{width:14px;height:14px;flex:0 0 14px;border:2px solid var(--wp);border-radius:50%}.day-dot.filled{background:var(--wp)}
+#bulk-name{width:100%;min-width:0;padding:10px;margin-top:10px;border:1px solid var(--line);border-radius:8px}.pt-shop{cursor:default}
+
+.cal-view{display:flex;justify-content:flex-end;margin:-8px 12px 8px}
+.seg-sm button{font-size:12px;padding:5px 12px;white-space:nowrap;flex:none}
+.cal-chip{font-size:10.5px;letter-spacing:-.3px;padding:1px;text-overflow:clip}
+.cal-chip,.cal-dt{box-sizing:border-box;max-width:100%}
+.cal-time{display:block;font-size:10px;line-height:12px}
+.cal-dots{display:flex;justify-content:center;align-items:center;gap:3px;margin-top:3px;font-size:10px;color:var(--sub);max-width:100%}
+.cal-dot{display:inline-block;width:8px;height:8px;flex:0 0 8px;box-sizing:border-box;border:2px solid var(--wp,#6B7280);border-radius:50%;background:var(--card)}
+.cal-dot-a{background:var(--wp,#6B7280)}
+.cal-dt{display:flex;align-items:center;gap:3px;margin:2px 0 0;font-size:11px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.cal-late{color:var(--red)}
+.cal-chip-mini{display:inline-block;font-size:10px;line-height:13px;padding:0 3px;border-radius:3px;margin-right:2px;font-style:normal}
+.cal-chip.cal-fit1{font-size:9.5px}.cal-chip.cal-fit2{font-size:9px}
+.cal-time.cal-fit1{font-size:9.5px}.cal-time.cal-fit2{font-size:9px}
+.cal-dt.cal-fit1{font-size:10px}.cal-dt.cal-fit2{font-size:9px}
+.tf{display:flex;align-items:center;gap:6px;justify-content:flex-end;width:60%;max-width:220px}
+.tf input[type=text]{flex:1;min-width:0;width:auto;text-align:right}
+.tf-clock{position:relative;flex:0 0 34px;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--card);display:flex;align-items:center;justify-content:center}
+.tf .tf-native{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;margin:0;border:0}
+.tf-err{color:var(--red);font-size:12px;text-align:right;margin-top:2px}
+.tf-err:empty{display:none}
+.field:has(>.tf){flex-wrap:wrap}
+.field>.tf-err{width:100%}
+.wage-times .tf{width:auto;flex:1;min-width:110px}
+.wage-times .tf-err{flex-basis:100%}
 </style>
 </head>
 <body>
 <main id="app"><div class="loading"><div class="spinner"></div>読み込み中…</div></main>
 <nav class="nav" id="nav" hidden>
+  <button data-go="calendar"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="8" cy="13.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="13.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="17.5" r="1.1" fill="currentColor" stroke="none"/></svg></span>カレンダー</button>
   <button data-go="status"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 9 9h-9z" fill="currentColor"/></svg></span>収入状況</button>
   <button data-go="input"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M12 9v7M8.5 12.5h7M8 2.5v3M16 2.5v3"/></svg></span>手入力</button>
   <button data-go="edit"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>修正</button>
@@ -148,9 +195,9 @@ const CONFIG = {
 
 /* ====== 利用規約・プライバシーポリシー ======
    文面を変えたら TERMS_VERSION を変え、GASの 11_api.gs の TERMS_VERSION も同じ値にする（全員に再同意をお願いする） */
-const TERMS_VERSION = '2026-10-15-1';
+const TERMS_VERSION = '2026-12-11-1';
 const TERMS_DATE = '2026年10月9日';
-const TERMS_REVISED = '2026年10月15日';
+const TERMS_REVISED = '2026年12月11日';
 
 const TERMS_HTML = `
 <h3>第1条（このサービスについて）</h3>
@@ -160,13 +207,15 @@ const TERMS_HTML = `
 <h3>第3条（計算結果の扱い）</h3>
 <ul>
 <li>表示する金額、扶養の判定、所得税の戻り見込み、あと働ける時間などは、入力・読み取りした内容と一般的なルールをもとにした目安です。正確さや完全さは保証しません。</li>
-<li>写真の読み取りには誤りが含まれることがあります。読み取り結果は必ず確認し、違っていたら修正してください。</li>
+<li>写真やトークで送った文の読み取りには、誤りが含まれることがあります。読み取り結果は必ず確認し、違っていたら修正してください。</li>
 <li>扶養のラインは、年齢、家族の勤務先の手当の基準、社会保険などによって人ごとに違います。扶養・税金・社会保険についての最終的な判断は、勤務先、家族の勤務先、税務署などに確認したうえで、ご自身の責任で行ってください。</li>
 </ul>
 <h3>第4条（利用者の責任）</h3>
 <ul>
 <li>打刻画面や給与明細の写真を送ってよいかは、勤務先の就業規則やルールをご自身で確認してください。</li>
 <li>写真に写った名前などの情報や、ほかの人が写り込んだ情報は、ご自身で隠してから送ってください。</li>
+<li>トークで予定を送るときは、ほかの人の名前などを書かないでください。</li>
+<li>カレンダーアプリに出すときのURLは人に教えず、ご自身で管理してください。</li>
 <li>本サービスの利用はご自身の判断と責任で行ってください。</li>
 </ul>
 <h3>第5条（禁止事項）</h3>
@@ -183,7 +232,8 @@ const TERMS_HTML = `
 <p>1. 本サービスの利用に関連して生じたあらゆるトラブルや損害について、運営者は責任を負いません。たとえば次のようなものを含みます。</p>
 <ul>
 <li>表示した金額、扶養の判定、税金の見込みなどが実際と違ったことによるもの（扶養から外れたことによる本人や家族の税金・保険料の増加、家族手当の停止や返還などを含みます）</li>
-<li>写真の読み取りミス、計算の誤り、表示の不具合によるもの</li>
+<li>写真やトークの文の読み取りミス、計算の誤り、表示の不具合によるもの</li>
+<li>カレンダーアプリのURLがほかの人に知られたこと、カレンダーアプリへの反映の遅れや不具合によるもの</li>
 <li>データの消失・破損、サービスの停止・終了によるもの</li>
 <li>勤務先、家族、そのほかの第三者との間で起きたトラブル（勤務先のルールに反して写真を送ったことによるものを含みます）</li>
 <li>LINEやGoogleなど外部サービスの障害、仕様変更、データの取り扱いによるもの</li>
@@ -203,6 +253,8 @@ const PRIVACY_HTML = `
 <li>LINEのユーザーID（LINEが発行するランダムな英数字で、名前ではありません）</li>
 <li>設定で入力した内容（生年月日、目標金額、バイト先の名前・時給・締め日・支払日など）</li>
 <li>写真から読み取った、または手入力した勤務・給与の数字（日付、出勤・退勤の時刻、休憩、勤務時間、支給額、控除額、所得税、交通費など）と、明細に書かれた会社名</li>
+<li>手入力した、またはトークで送ったシフトの予定（日付、開始・終了の時刻、休憩、バイト先、パターンの名前など）と、登録したシフトのパターン</li>
+<li>カレンダーアプリに出すときのURLの合言葉（ランダムな英数字）と、カレンダーアプリが最後にURLを読みにきた日時</li>
 <li>同意した日時</li>
 </ul>
 <p>LINEの表示名、プロフィール画像、電話番号、メールアドレスは取得しません。</p>
@@ -213,29 +265,99 @@ const PRIVACY_HTML = `
 <li>Gemini APIは無料枠で利用しているため、送られた写真がGoogleのサービス改善に使われたり、Googleの担当者に確認されたりする場合があります。<b>名前、社員番号、住所などは隠してから送ってください。</b></li>
 <li>LINEのトーク画面やLINEのサーバーに残った写真は、運営者では削除できません。</li>
 </ul>
-<h3>3. 利用目的</h3>
-<p>収入の集計と扶養の目安の表示、読み取り結果のお知らせ、不具合の調査のためだけに使います。広告や販売などには使いません。</p>
-<h3>4. 保存場所と管理</h3>
+<h3>3. トークで送った予定の文</h3>
+<ul>
+<li>トークで送った予定の文（例「10/22 17時から22時」）は、あなたのバイト先とシフトのパターンの名前、今日の日付と一緒にGoogleのAI（Gemini API）に送って、日付と時刻を読み取ります。金額やLINEのユーザーIDは送りません。</li>
+<li>数字や曜日、「明日」「来週」など、日付や時刻らしい文字がない文は、Geminiに送りません。</li>
+<li>文そのものは保存しません。保存するのは、確かめのメッセージで「保存する」を押したときの予定（日付、時刻、バイト先など）だけです。</li>
+<li>Gemini APIは無料枠で利用しているため、送った文がGoogleのサービス改善に使われたり、Googleの担当者に確認されたりする場合があります。<b>ほかの人の名前などは書かずに送ってください。</b></li>
+</ul>
+<h3>4. カレンダーアプリへの書き出し</h3>
+<ul>
+<li>設定で「シフトをカレンダーアプリに出す」をオンにした人だけ、シフト（予定と勤務）を、iPhoneのカレンダーやGoogleカレンダーなど、あなたが登録したカレンダーアプリで見られるようにします。初めはオフです。</li>
+<li>カレンダーアプリに出すのは、日付、開始・終了の時刻、バイト先の名前（あなたが付けた名前）とパターンの名前、最後に直した日時だけです。金額、メモ、LINEのユーザーIDは出しません。</li>
+<li>カレンダーアプリのURLを知っている人は、だれでもあなたのシフト（いつ、どのバイト先で働くか）を見られます。URLは人に教えないでください。</li>
+<li>あなたが登録したカレンダーアプリのサービス（Apple、Googleなど）が、URLからシフトを読みにきます。読みにきたあとのシフトの扱いは、それぞれのサービスの決まりによります。</li>
+<li>設定の「URLを作り直す」で今のURLを使えなくでき、オフにするとURLは使えなくなります。</li>
+</ul>
+<h3>5. 利用目的</h3>
+<p>収入の集計と扶養の目安の表示、シフトの予定の表示、読み取り結果のお知らせ、利用者が選んだときにシフトをカレンダーアプリに書き出すこと、不具合の調査のためだけに使います。広告や販売などには使いません。</p>
+<h3>6. 保存場所と管理</h3>
 <p>データは運営者のGoogleアカウントのスプレッドシートに保存します。運営者は不具合の調査などのためにデータを見られる立場にありますが、利用目的以外では見たり使ったりしません。Googleのサーバーは海外（米国など）にある場合があります。</p>
-<h3>5. 第三者への提供</h3>
-<p>法令にもとづく場合を除き、第三者には提供しません。なお、本サービスの運営には次のサービスを利用しています。</p>
+<h3>7. 第三者への提供</h3>
+<p>法令にもとづく場合を除き、第三者には提供しません。ただし、あなたがカレンダーアプリに出すことを選んだときは、4. のとおり、あなたが登録したカレンダーアプリのサービスがシフトを読みにきます。なお、本サービスの運営には次のサービスを利用しています。</p>
 <ul>
 <li>LINEヤフー株式会社（LINE公式アカウント、LINEログイン）</li>
 <li>Google LLC（Gemini API、Googleスプレッドシート、Googleドライブ）</li>
 </ul>
-<h3>6. 保存期間と削除</h3>
+<h3>8. 保存期間と削除</h3>
 <ul>
 <li>データは、利用者が削除するまで保存します。</li>
 <li>「設定」の「すべてのデータを削除」から、いつでも削除できます。削除したデータは元に戻せません。</li>
+<li>データを削除すると、カレンダーアプリのURLも使えなくなります。カレンダーアプリに追加していた場合は、カレンダーアプリから「INCOVIA シフト」を削除してください。</li>
 <li>友だちをブロック・削除しても、データは自動では消えません。使うのをやめるときは、先にデータを削除してください。</li>
 </ul>
-<h3>7. ポリシーの変更</h3>
+<h3>9. ポリシーの変更</h3>
 <p>このポリシーを変更したときは画面でお知らせし、改めて同意をお願いします。</p>
-<h3>8. お問い合わせ</h3>
+<h3>10. お問い合わせ</h3>
 <p>本サービスについてのお問い合わせは、運営者に直接ご連絡ください。</p>
-<p class="meta">制定日：${TERMS_DATE}</p>`;
+<p class="meta">制定日：${TERMS_DATE}<br>改定日：${TERMS_REVISED}</p>`;
 
 /* ====== 共通 ====== */
+/** 打った時刻を 'HH:MM' に読む */
+function parseTimeText(text) {
+  const t = String(text == null ? '' : text).normalize('NFKC').trim();
+  if (!t) return { ok: true, value: '' };
+  const unreadable = '時刻を読み取れませんでした（例：1730 や 17:30）';
+  let h, m, match;
+  if (/^\d{1,4}$/.test(t)) {
+    h = Number(t.length < 3 ? t : t.slice(0, -2));
+    m = t.length < 3 ? 0 : Number(t.slice(-2));
+  } else if ((match = t.match(/^(\d{1,2})(?:[:.](\d{1,2})分?|時(?:(\d{1,2})分?)?)$/))) {
+    h = Number(match[1]); m = Number(match[2] || match[3] || 0);
+  } else return { ok: false, error: unreadable };
+  if (h > 24 || (h === 24 && m > 0)) return { ok: false, error: '時は0〜23で入れてください。日をまたぐときは、終わりに翌日の時刻（例：2時なら 0200）を入れてください' };
+  if (m > 59) return { ok: false, error: '分は00〜59で入れてください（例：1730 や 17:30）' };
+  return { ok: true, value: String(h === 24 ? 0 : h).padStart(2, '0') + ':' + String(m).padStart(2, '0') };
+}
+/** 時刻の欄（数字のキーボード＋時計のボタン） */
+function timeField(id, value, placeholder) {
+  return '<span class="tf"><input type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="8" id="' + esc(id) + '" value="' + esc(value) + '" placeholder="' + esc(placeholder) + '" aria-describedby="' + esc(id) + '-err"><span class="tf-clock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><input type="time" class="tf-native" id="' + esc(id) + '-native" tabindex="-1" aria-label="くるくるで選ぶ"></span></span><div class="tf-err" id="' + esc(id) + '-err"></div>';
+}
+/** 欄の値を読む（読めなければ null） */
+function timeValue(id) {
+  const r = parseTimeText($('#' + id).value);
+  return r.ok ? r.value : null;
+}
+/** 形をそろえ、欄の下にエラーを表示する。保存直前にも使う */
+function validateTimeFields(ids) {
+  let valid = true;
+  ids.forEach(id => {
+    const el = $('#' + id), r = parseTimeText(el.value);
+    $('#' + id + '-err').textContent = r.ok ? '' : r.error;
+    if (r.ok) el.value = r.value;
+    else valid = false;
+  });
+  return valid;
+}
+/** 文字欄の input は各画面の処理に任せる */
+function bindTimeFields(onChange) {
+  app.querySelectorAll('.tf-native').forEach(native => {
+    if (!/-native$/.test(native.id) || native.timeBound) return;
+    native.timeBound = true;
+    const id = native.id.replace(/-native$/, ''), el = $('#' + id);
+    const sync = () => { const value = timeValue(id); if (value !== null) native.value = value; };
+    const normalize = () => { validateTimeFields([id]); onChange(id); };
+    el.addEventListener('change', normalize);
+    el.addEventListener('blur', normalize);
+    native.addEventListener('focus', sync);
+    native.addEventListener('pointerdown', sync);
+    const pick = () => { el.value = native.value; normalize(); };
+    native.addEventListener('input', pick);
+    native.addEventListener('change', pick);
+  });
+}
+
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -246,10 +368,17 @@ const ymLabel = ym => ym.slice(0, 4) + '年' + Number(ym.slice(5, 7)) + '月';
 const WEEK = '日月火水木金土';
 const wd = d => WEEK[new Date(d + 'T00:00:00').getDay()];
 const pad = n => String(n).padStart(2, '0');
+function nowLocal() { return new Date(); }
+/** 勤務日と開始時刻が今より後なら、予定として入れる */
+function isPlanTime(date, start) {
+  const now = nowLocal();
+  const today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  return date > today || (date === today && !!start && start > pad(now.getHours()) + ':' + pad(now.getMinutes()));
+}
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', 2200); }
 
 const EXCLUDE_NOTICE = 'お店の届けがないと、役所や税務署がすぐには把握しないことも多いですが、法律上この収入は扶養の判定に入ります。外した分も入れて扶養の基準を超えると、家族（親など）の扶養控除などが減ったりなくなったりして、家族があとから税金を払い直すことや、健康保険の扶養から外れることがあります。外すかどうかはご自身で判断し、くわしくは税務署などに確かめてください。';
-const S = { page: 'status', tab: 'month', year: null, month: null, init: null, status: {}, editShift: null, editPayslip: null, editWp: null };
+const S = { page: 'status', tab: 'month', year: null, month: null, init: null, status: {}, editShift: null, editPlan: null, editPayslip: null, editWp: null, calYm: null, cal: {}, patterns: null, feed: null, bulk: null, back: '' };
 const LIFF = window.__MOCK__ ? window.__MOCK__.liff : window.liff;
 
 async function api(name, data) {
@@ -267,7 +396,7 @@ async function loadStatus(year, force) {
   if (!S.status[year] || force) S.status[year] = await api('status', { year });
   return S.status[year];
 }
-function invalidate() { S.status = {}; }
+function invalidate() { S.status = {}; S.cal = {}; S.patterns = null; }
 
 function go(page, opts) {
   S.page = page;
@@ -277,7 +406,9 @@ function go(page, opts) {
   render();
 }
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
-  if (b.dataset.go === 'input') S.editShift = null;
+  if (b.dataset.go === 'input') { S.editShift = null; S.editPlan = null; }
+  if (b.dataset.go === 'calendar') S.bulk = null;
+  S.back = '';
   go(b.dataset.go);
 });
 
@@ -286,12 +417,13 @@ async function render() {
   if (!S.init.user.consentAt || S.init.user.termsVersion !== S.init.termsVersion) return renderConsent();
   $('#nav').hidden = false;
   try {
-    if (S.page === 'status') await renderStatus();
+    if (S.page === 'calendar') await renderCalendar();
+    else if (S.page === 'status') await renderStatus();
     else if (S.page === 'input') await renderInput();
     else if (S.page === 'edit') await renderEdit();
     else if (S.page === 'payslip') await renderPayslipForm();
     else if (S.page === 'settings') renderSettings();
-    else if (S.page === 'workplace') renderWorkplaceForm();
+    else if (S.page === 'workplace') await renderWorkplaceForm();
     else if (S.page === 'doc') renderDoc();
     else if (S.page === 'deleteAll') renderDeleteAll();
   } catch (e) {
@@ -396,7 +528,7 @@ function renderDeleteAll() {
   app.innerHTML = backHeader('データの削除') +
     '<div class="card"><h2>すべてのデータを削除します</h2>' +
     '<p class="small" style="margin:0 0 10px">次のデータをすべて削除します。<b>削除したデータは元に戻せません。</b></p>' +
-    '<ul class="small" style="margin:0 0 10px;padding-left:20px;line-height:1.8"><li>生年月日、目標金額などの設定</li><li>登録したバイト先</li><li>勤務の記録（写真から読み取ったもの・手入力したもの）</li><li>給与明細の記録</li><li>読み取り待ちで預かっている画像</li></ul>' +
+    '<ul class="small" style="margin:0 0 10px;padding-left:20px;line-height:1.8"><li>生年月日、目標金額などの設定</li><li>登録したバイト先</li><li>勤務の記録（写真から読み取ったもの・手入力したもの）</li><li>給与明細の記録</li><li>シフトの予定とパターン</li><li>カレンダーアプリ用のURL</li><li>読み取り待ちで預かっている画像</li></ul>' +
     '<p class="tiny muted" style="margin:0">LINEのトーク画面に残った写真は、ご自身で削除してください。削除後にまた使う場合は、最初から設定し直しになります。</p>' +
     '<div class="err" id="d-err"></div>' +
     '<button class="btn btn-line" id="d-ok" style="margin-top:14px;color:var(--red);border-color:var(--red-l)">削除する</button>' +
@@ -407,7 +539,7 @@ function renderDeleteAll() {
     const btn = $('#d-ok');
     if (!armed) { armed = true; btn.textContent = 'もう一度押すと削除します'; btn.style.background = 'var(--red)'; btn.style.color = '#fff'; return; }
     btn.disabled = true; btn.textContent = '削除しています…';
-    try { await api('deleteAll', { confirm: 'DELETE' }); S.status = {}; go('deleted'); }
+    try { await api('deleteAll', { confirm: 'DELETE' }); S.status = {}; S.feed = null; go('deleted'); }
     catch (e) { $('#d-err').textContent = e.message; btn.disabled = false; btn.textContent = 'もう一度押すと削除します'; }
   };
 }
@@ -415,6 +547,7 @@ function renderDeleted() {
   $('#nav').hidden = true;
   app.innerHTML = '<div class="card center" style="margin-top:40px"><h2>削除しました</h2>' +
     '<p class="small muted">すべてのデータを削除しました。ご利用ありがとうございました。<br>また使うときは、メニューから開くと最初の設定から始められます。</p>' +
+    '<p class="small muted">カレンダーアプリに追加していた場合は、カレンダーアプリから『INCOVIA シフト』を削除してください</p>' +
     '<button class="btn btn-line" id="close" style="margin-top:12px">閉じる</button></div>';
   $('#close').onclick = () => { try { LIFF.closeWindow(); } catch (e) { } };
 }
@@ -431,6 +564,7 @@ async function renderStatus() {
     '<div class="tabs"><button class="tab ' + (S.tab === 'month' ? 'on' : '') + '" data-tab="month">月次</button>' +
     '<button class="tab ' + (S.tab === 'year' ? 'on' : '') + '" data-tab="year">年次</button></div></div>';
   app.innerHTML = head + (S.tab === 'month' ? monthView(st) : yearView(st)) +
+    (st.planErrors > 0 ? '<p class="tiny muted center">計算できなかった予定が ' + st.planErrors + '件 あります（バイト先の設定を確かめてください）</p>' : '') +
     '<div class="disclaimer">' + esc(S.init.disclaimer).replace(/\n/g, '<br>') + '</div>';
 
   document.querySelectorAll('.tab').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; renderStatus(); });
@@ -442,15 +576,23 @@ async function renderStatus() {
   $('#prev').onclick = () => step(-1);
   $('#next').onclick = () => step(1);
   document.querySelectorAll('[data-shift]').forEach(el => el.onclick = () => openShift(el.dataset.shift));
+  document.querySelectorAll('[data-plan]').forEach(el => el.onclick = () => openPlan(el.dataset.plan));
   const det = $('#toggle-detail'); if (det) det.onclick = () => { $('#detail').hidden = !$('#detail').hidden; det.textContent = $('#detail').hidden ? '内訳と勤務日一覧を見る' : '閉じる'; };
   const pop = $('#filing'); if (pop) pop.querySelector('.popup-head').onclick = () => pop.classList.toggle('open');
 }
 
 function monthView(st) {
   const m = st.months[S.month - 1];
+  const plans = planList(m.plans || []);
+  const plan = m.plan || { count: 0 };
+  const planTime = plan.days + '日' + (plan.workMin ? '・' + hm(plan.workMin) : '');
+  if (!m.items.length && plan.count > 0) {
+    return ring(1, 'var(--green-l)', '<div class="ring-label">給料（予定）</div><div class="ring-value">' + yen(plan.pay) + '</div>') +
+      '<div class="under">予定 ' + planTime + (plan.excludedPay > 0 ? '<br>うち外したバイト先の予定 <b>' + yen(plan.excludedPay) + '</b>' : '') + '</div>' + plans;
+  }
   if (!m.items.length) {
     return ring(0, 'var(--green)', '<div class="ring-label">給料</div><div class="ring-value">¥0</div>') +
-      '<div class="card empty">この月の勤務はまだありません<br><span class="small">写真をLINEに送るか、手入力から登録してください</span></div>';
+      '<div class="card empty">この月の勤務はまだありません<br><span class="small">写真をLINEに送るか、手入力から登録してください</span></div>' + plans;
   }
   const confirmedAll = m.allConfirmed;
   const someConfirmed = m.items.some(i => i.status === '確定');
@@ -484,6 +626,7 @@ function monthView(st) {
     { r: 88, w: 10, ratio: m.income > 0 ? (m.income - m.excluded) / m.income : 0, color: 'var(--green)' },
     center + '<div class="sub-amt">外した分を除くと<br><b>' + yen(m.income - m.excluded) + '</b></div>') +
     '<div class="under">外した分 <b>' + yen(m.excluded) + '</b>（法律上は判定に入る収入です）</div>' : ring(1, color, center)) +
+    (plan.count > 0 ? '<div class="under">予定 <b>' + yen(plan.pay) + '</b>（' + planTime + '）<br>予定どおり働くと この月 <b>' + yen(plan.ifWorked) + '</b></div>' : '') +
     '<div class="card" style="margin-top:0"><div class="grid2" style="margin-top:0">' +
     '<div class="stat"><div class="k">勤務時間</div><div class="v">' + hm(m.workMin) + '</div></div>' +
     '<div class="stat"><div class="k">うち深夜</div><div class="v">' + hm(m.nightMin) + '</div></div>' +
@@ -491,7 +634,30 @@ function monthView(st) {
     '<div class="stat"><div class="k">総支給</div><div class="v">' + yen(m.income + m.transport) + '</div></div></div></div>' +
     '<div class="card"><table class="t"><tr><th></th><th>勤務時間</th><th>見込み</th><th>確定</th></tr>' + rows + '</table>' +
     '<button class="btn btn-line" id="toggle-detail" style="margin-top:12px">内訳と勤務日一覧を見る</button>' +
-    '<div id="detail" hidden>' + detail + '</div></div>';
+    '<div id="detail" hidden>' + detail + '</div></div>' + plans;
+}
+
+function planList(plans) {
+  if (!plans.length) return '';
+  const notes = { '実績待ち': '日が過ぎました。働いた日は実績を入れ、休んだ日はこの予定を消してください',
+    '実績あり': 'この日は実績があるので、予定は数えていません', '明細あり': '明細が届いた月なので、予定は数えていません' };
+  return '<div class="card"><h2>予定（' + plans.length + '件）</h2>' + plans.map(p =>
+    '<div class="list-row" data-plan="' + esc(p.planId) + '"><div class="grow"><b>' + md(p.date) + '（' + wd(p.date) + '）</b> ' +
+    (p.kind === '単発' && !p.start ? '<span class="badge b-est">単発</span>' : '<span class="muted small">' + esc(p.start) + '〜' + esc(p.end) + '</span>') +
+    '<span class="badge ' + (p.state === '予定' ? 'b-est' : p.state === '実績待ち' ? 'b-warn' : 'bdg-out') + '">' + esc(p.state) + '</span>' +
+    '<div class="tiny muted">' + [p.name, p.patternName, p.memo].filter(Boolean).map(esc).join('・') + '</div>' +
+    (notes[p.state] ? '<div class="tiny muted">' + notes[p.state] + '</div>' : '') + '</div><div class="amt">' + yen(p.pay) + '</div><span class="chev">›</span></div>').join('') + '</div>';
+}
+
+function yearPlanCard(p) {
+  if (!p || !p.has) return '';
+  return '<div class="card"><h2>予定どおり働くと</h2><div class="grid2" style="margin-top:0">' +
+    '<div class="stat"><div class="k">この年の見込み</div><div class="v">' + yen(p.judged) + '</div></div>' +
+    (p.over > 0 ? '<div class="stat"><div class="k">目標を</div><div class="v">' + yen(p.over) + ' 超えます</div></div>' :
+      '<div class="stat"><div class="k">目標まで あと</div><div class="v">' + yen(p.remaining) + '</div></div>' +
+      '<div class="stat"><div class="k">あと働ける目安</div><div class="v">' + (p.hoursLeft == null ? '-' : '約' + p.hoursLeft.toLocaleString('ja-JP') + '時間') + '</div></div>') + '</div>' +
+    (p.excludedNote ? '<p class="tiny muted" style="margin:10px 0 0">外した分を除いています</p>' : '') +
+    (p.overWithExcluded > 0 ? '<p class="tiny muted" style="margin:4px 0 0">外した分も入れると、予定どおり働いた場合は目標を ' + yen(p.overWithExcluded) + ' 超えます</p>' : '') + '</div>';
 }
 
 function yearView(st) {
@@ -521,6 +687,7 @@ function yearView(st) {
     '<div class="stat"><div class="k">総支給</div><div class="v">' + yen(y.gross) + '</div></div></div>' +
     '<p class="tiny muted" style="margin:10px 0 0">確定 ' + yen(y.confirmed) + '・見込み ' + yen(y.estimate) +
     (y.hourly ? '・時給の目安 ' + yen(y.hourly) : '') + (y.transportPending ? '<br>明細がまだの月は交通費が入っていません' : '') + '</p></div>' +
+    yearPlanCard(y.plan) +
     '<div class="card"><h2>支給月ごとの収入</h2><div class="bars">' + bars + '</div>' +
     '<div class="bar-labels">' + y.payMonths.map(m => '<span>' + Number(m.ym.slice(5)) + '</span>').join('') + '</div>' +
     '<div class="legend"><span><i style="background:var(--green)"></i>確定</span><span><i style="background:var(--green-l)"></i>見込み</span></div>' +
@@ -563,6 +730,264 @@ function filingPopup(t) {
     '</div></div>';
 }
 
+/* ====== カレンダー ====== */
+const CAL_COLORS = ['#1A73E8', '#E8710A', '#0B8043', '#8E24AA', '#D81B60', '#00897B', '#6D4C41', '#3F51B5'];
+// マスの出し方の呼び名（社長が決めたらここだけ変える）
+const CAL_VIEW_LABELS = { name: '拡大', dot: 'コンパクト' };
+const CAL_VIEW_SETTING_LABELS = { name: '拡大（名前）', dot: 'コンパクト（色の点）' };
+/** マスの出し方と入り時間のオンオフ。この端末にだけ覚える */
+function calPrefs() {
+  try { return { view: localStorage.getItem('incovia.calView') === 'dot' ? 'dot' : 'name', time: localStorage.getItem('incovia.calTime') === '1' }; }
+  catch (e) { return { view: 'name', time: false }; }
+}
+function setCalPrefs(p) {
+  try { localStorage.setItem('incovia.calView', p.view === 'dot' ? 'dot' : 'name'); localStorage.setItem('incovia.calTime', p.time === true ? '1' : '0'); } catch (e) { }
+}
+function calTextUnits(text) { return Array.from(text).reduce((n, c) => n + (/[\u0000-\u007f\uff61-\uff9f]/.test(c) ? 0.55 : 1), 0); }
+function calFitClass(units) { const n = Math.round(units * 100); return n <= 400 ? '' : n <= 450 ? 'cal-fit1' : 'cal-fit2'; }
+/** 測定をまとめてから、はみ出している札だけ1段小さくする（1回だけ） */
+function calShrinkOverflow() {
+  const changes = [];
+  app.querySelectorAll('.cal-chip,.cal-dt').forEach(el => {
+    if (el.scrollWidth > 0 && el.clientWidth > 0 && el.scrollWidth > el.clientWidth && !el.classList.contains('cal-fit2')) changes.push([el, el.classList.contains('cal-fit1') ? 'cal-fit2' : 'cal-fit1']);
+  });
+  changes.forEach(([el, cls]) => { el.classList.remove('cal-fit1'); el.classList.add(cls); });
+}
+/** 開始時刻の分（時刻なしは最後にするため Infinity） */
+function calStartMin(p) { const m = /^(\d{1,2}):(\d{2})/.exec(p.start || ''); return m ? Number(m[1]) * 60 + Number(m[2]) : Infinity; }
+/** 入り時間 → 実績 → バイト先の並び順 → id */
+function calOrder(a, b) {
+  const wpOrder = p => { const i = S.init.workplaces.findIndex(w => w.workplaceId === p.workplaceId); return i < 0 ? Infinity : i; };
+  return (calStartMin(a) - calStartMin(b)) || (Number(b.type === '実績') - Number(a.type === '実績')) || (wpOrder(a) - wpOrder(b)) || String(a.id || '').localeCompare(String(b.id || ''));
+}
+/** マスに出す入り時間（時の頭の0を取る：'09:00'→'9:00'、'00:30'→'0:30'、'17:00'→'17:00'。空は空） */
+function calCellTime(start) { return (start || '').replace(/^0(?=\d:)/, ''); }
+function calCellHtml(items, prefs) {
+  const dotsOnly = prefs.view === 'dot' && !prefs.time, limit = dotsOnly ? 3 : 2;
+  let html = items.slice(0, limit).map(p => {
+    const actual = p.type === '実績', late = p.state === '実績待ち', color = ' style="--wp:' + calColor(p.workplaceId) + '"';
+    const start = calCellTime(p.start);
+    const dot = '<i class="cal-dot' + (actual ? ' cal-dot-a' : '') + '"' + color + '></i>';
+    if (dotsOnly) return dot + (late ? '<strong class="cal-red">!</strong>' : '');
+    if (prefs.view === 'dot') {
+      const time = start || '単発';
+      return '<span class="cal-dt ' + calFitClass(1 + calTextUnits(time)) + '">' + dot + '<span' + (late ? ' class="cal-late"' : '') + '>' + esc(time) + '</span></span>';
+    }
+    const name = p.workplaceName || '単発';
+    return '<span class="cal-chip ' + (actual ? 'cal-actual' : 'cal-plan') + ' ' + calFitClass(calTextUnits((late ? '!' : '') + name)) + '"' + color + '>' + (late ? '<strong class="cal-red">!</strong>' : '') + esc(name) + (prefs.time && p.start ? '<span class="cal-time ' + calFitClass(calTextUnits(start)) + '">' + esc(start) + '</span>' : '') + '</span>';
+  }).join('');
+  if (items.length > limit) html += '<span class="tiny muted">+' + (items.length - limit) + '</span>';
+  return dotsOnly ? '<span class="cal-dots">' + html + '</span>' : html;
+}
+function calLegendHtml(prefs) {
+  const color = ' style="--wp:' + calColor((S.init.workplaces[0] || {}).workplaceId) + '"';
+  if (prefs.view === 'name') return '<i class="cal-chip-mini cal-actual"' + color + '>店</i>塗りつぶし＝実績　<i class="cal-chip-mini cal-plan"' + color + '>店</i>枠だけ＝予定　<b class="cal-red">!</b>＝実績待ち';
+  return '<i class="cal-dot cal-dot-a"' + color + '></i>＝実績　<i class="cal-dot"' + color + '></i>＝予定　<b class="cal-red">' + (prefs.time ? '赤い時刻' : '!') + '</b>＝実績待ち';
+}
+let bulkTimer, bulkRevision = 0;
+function returnToCalendar(date) { S.calYm = date.slice(0, 7); S.back = ''; go('calendar'); }
+function calDate(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function calHeading(date) { return Number(date.slice(5, 7)) + '月' + Number(date.slice(8)) + '日（' + wd(date) + '）'; }
+function calColor(id) { const i = S.init.workplaces.findIndex(w => w.workplaceId === id); return i < 0 ? '#6B7280' : CAL_COLORS[i % 8]; }
+function calTime(p) { return p.start ? p.start + '〜' + (p.nextDay || p.end <= p.start ? '翌' + p.end.replace(/^0/, '') : p.end) : '単発'; }
+function calItems(date) { const cal = S.cal[date.slice(0, 7)]; return cal ? cal.items.filter(p => p.date === date).sort(calOrder) : []; }
+function wpPatterns(id) { return (S.patterns || []).filter(p => p.workplaceId === id); }
+async function loadPatterns() { if (!S.patterns) S.patterns = (await api('patterns')).patterns; return S.patterns; }
+function bulkPick() { return S.bulk.pick === 'custom' ? S.bulk.custom : wpPatterns(S.bulk.workplaceId).find(p => p.patternId === S.bulk.pick); }
+function bulkAllowed(date, cal) { const p = bulkPick(); return date.slice(0, 7) <= cal.range.max && isPlanTime(date, p ? p.start : ''); }
+function bulkLabel(v) { const p = v.patternId && (S.patterns || []).find(p => p.patternId === v.patternId); return p ? p.name : v.custom.start; }
+function calendarView(cal, st) {
+  const prefs = calPrefs();
+  const [year, month] = cal.ym.split('-').map(Number), first = new Date(year, month - 1, 1);
+  const mp = st && st.months[month - 1].plan, yp = st && st.yearly.plan;
+  let html = '<div class="top"><div class="top-row">' + (S.bulk ? '<button class="icon-btn" id="bulk-close">×</button>' : '') + '<div class="top-title" id="cal-title">' + (S.bulk ? 'まとめて入れる' : 'カレンダー') + '</div></div></div>' +
+    '<div class="cal-month"><button class="icon-btn" id="cal-prev"' + (cal.ym <= cal.range.min ? ' disabled' : '') + '>‹</button><b>' + year + '年' + month + '月</b><button class="icon-btn" id="cal-next"' + (cal.ym >= cal.range.max ? ' disabled' : '') + '>›</button></div>';
+  if (S.bulk) html += bulkHeadHtml();
+  else html += '<button class="cal-money" id="cal-money"><span><small>この月 予定どおり働くと</small><b>' + (mp ? yen(mp.ifWorked) : '-') + '</b></span><span><small>' + (yp && yp.over > 0 ? '目標を' : '目標まで あと') + '</small><b>' + (yp ? yen(yp.over > 0 ? yp.over : yp.remaining) + (yp.over > 0 ? ' 超えます' : '') : '-') + '</b></span><span>›</span></button>';
+  html += '<div class="cal-view"><div class="seg seg-sm" id="cal-view">' + Object.keys(CAL_VIEW_LABELS).map(view => '<button data-cal-view="' + view + '"' + (prefs.view === view ? ' class="on"' : '') + '>' + esc(CAL_VIEW_LABELS[view]) + '</button>').join('') + '</div></div>';
+  html += '<div class="cal-grid">' + [...'日月火水木金土'].map((d, i) => '<div class="cal-week ' + (i === 0 ? 'cal-red' : i === 6 ? 'cal-blue' : '') + '">' + d + '</div>').join('');
+  const cells = Math.ceil((first.getDay() + new Date(year, month, 0).getDate()) / 7) * 7;
+  for (let i = 0; i < cells; i++) {
+    const d = new Date(year, month - 1, i - first.getDay() + 1), date = calDate(d), outside = date.slice(0, 7) !== cal.ym;
+    const selected = S.bulk && S.bulk.days[date], disabled = outside || (S.bulk && !bulkAllowed(date, cal));
+    const items = outside ? [] : cal.items.filter(p => p.date === date && p.state !== '実績あり').sort(calOrder);
+    const warning = S.bulk && !outside && items.some(p => p.type === '予定' && p.workplaceId === S.bulk.workplaceId && ['予定', '実績待ち'].includes(p.state));
+    html += '<button class="cal-day' + (outside ? ' cal-out' : '') + (disabled ? ' cal-disabled' : '') + (selected ? ' cal-selected' : '') + '" data-cal-date="' + date + '"' + (disabled ? ' disabled' : '') + '><span class="cal-number ' + (date === cal.today && !outside ? 'cal-today' : d.getDay() === 0 || (cal.holidays || []).includes(date) ? 'cal-red' : d.getDay() === 6 ? 'cal-blue' : '') + '">' + d.getDate() + '</span>' + (warning ? '<span class="cal-alert">!</span>' : '');
+    html += calCellHtml(items, prefs);
+    if (selected && !outside) html += '<span class="cal-chip cal-picked">' + esc(bulkLabel(selected)) + '</span>';
+    html += '</button>';
+  }
+  html += '</div>';
+  if (S.bulk) html += '<div class="card" id="bulk-summary">' + bulkSummaryHtml() + '</div><div class="card"><button class="btn btn-primary" id="bulk-save"' + (Object.keys(S.bulk.days).length ? '' : ' disabled') + '>' + Object.keys(S.bulk.days).length + '日分を予定に保存</button></div>';
+  else html += '<div class="card"><button class="btn btn-line" id="bulk-open">まとめて入れる</button></div><div style="text-align:right;margin:0 14px 12px"><button class="text-link" id="cal-feed">iPhoneのカレンダーに出す</button></div>';
+  return html + '<div class="cal-legend tiny muted"><div class="cal-legend-key">' + calLegendHtml(prefs) + '</div><div>' + S.init.workplaces.filter(w => w.active).map(w => '<span><i style="background:' + calColor(w.workplaceId) + '"></i>' + esc(w.name) + '</span>').join('') + (cal.items.some(p => !p.workplaceId) ? '<span><i style="background:#6B7280"></i>単発</span>' : '') + '</div></div><div id="cal-sheets"></div>';
+}
+function sheetHtml(id, body) { return '<div class="sheet" id="' + id + '"><div class="sheet-box"><div class="sheet-handle"></div>' + body + '</div></div>'; }
+function showCalSheet(html) {
+  $('#cal-sheets').innerHTML = html;
+  const overlay = $('#cal-sheets').querySelector('.sheet');
+  overlay.onclick = e => { if (e.target === overlay) overlay.hidden = true; };
+}
+function daySheetHtml(date) {
+  const items = calItems(date), plans = items.filter(p => p.type === '予定'), cal = S.cal[S.calYm];
+  const today = calDate(nowLocal()), allowed = date.slice(0, 7) <= cal.range.max;
+  const rows = items.map(p => '<div class="list-row" data-day-id="' + esc(p.id) + '" data-type="' + esc(p.type) + '"><i class="day-dot ' + (p.type === '実績' ? 'filled' : '') + '" style="--wp:' + calColor(p.workplaceId) + '"></i><div class="grow"><b>' + esc(calTime(p)) + '</b> <span class="badge ' + ({'実績':'b-ok','予定':'b-est','実績待ち':'b-warn','実績あり':'bdg-out'}[p.state] || 'b-est') + '">' + esc(p.state) + '</span><div class="tiny muted">' + esc([p.workplaceName, p.type === '実績' ? p.source : p.patternName].filter(Boolean).join('・')) + '</div>' + (p.state === '実績あり' ? '<div class="tiny muted">この日は実績があるので、予定は数えていません</div>' : '') + '</div><span class="chev">›</span></div>').join('');
+  return sheetHtml('day-sheet', '<h3>' + calHeading(date) + '</h3>' + (rows || '<div class="empty">この日の予定・勤務はありません</div>') + (allowed ? '<button class="btn btn-primary" id="day-add">' + (date > today ? '予定を入れる' : date === today ? '勤務・予定を入れる' : '勤務を入れる') + '</button>' : '<p class="tiny muted">この日はまだ予定を入れられません</p>') + (plans.length === 1 ? '<button class="btn btn-danger" id="day-delete">この予定を消す</button>' : ''));
+}
+function addCalendarDay(date) {
+  const wp = S.init.workplaces.find(w => w.active);
+  S.editPlan = null; S.editShift = { kind: '時間', workplaceId: wp ? wp.workplaceId : '', date, start: '', end: '', breaks: '', dailyWage: '', transport: '', memo: '', shiftId: '' };
+  S.back = 'calendar'; go('input');
+}
+async function openCalendarItem(p) {
+  try {
+    S.back = 'calendar';
+    if (p.type === '予定') return await openPlan(p.id);
+    const year = Number(p.date.slice(0, 4));
+    await loadStatus(year);
+    if (!findShift(p.id)) await loadStatus(year + 1);
+    if (!findShift(p.id)) { toast('読み込めませんでした。もう一度お試しください'); return; }
+    openShift(p.id);
+  } catch (e) { toast('読み込めませんでした。もう一度お試しください'); }
+}
+async function deleteCalendarPlan(date) {
+  if (!confirm('この予定を消しますか？')) return;
+  try { const p = calItems(date).find(p => p.type === '予定'); await api('deletePlan', { planId: p.id }); invalidate(); toast('予定を消しました'); await renderCalendar(); }
+  catch (e) { toast(e.message); }
+}
+function openCalendarDay(date) {
+  showCalSheet(daySheetHtml(date));
+  if ($('#day-add')) $('#day-add').onclick = () => addCalendarDay(date);
+  if ($('#day-delete')) $('#day-delete').onclick = () => deleteCalendarPlan(date);
+  $('#cal-sheets').querySelectorAll('[data-day-id]').forEach(el => el.onclick = () => openCalendarItem(calItems(date).find(p => p.id === el.dataset.dayId)));
+}
+async function renderCalendar() {
+  const ym = S.calYm || (S.calYm = S.init.today.slice(0, 7));
+  if (!S.cal[ym]) loading();
+  const [cal, st] = await Promise.all([S.cal[ym] ? Promise.resolve(S.cal[ym]) : api('calendarMonth', { ym }), loadStatus(Number(ym.slice(0, 4))).catch(() => null)]);
+  S.cal[ym] = cal;
+  if (S.page !== 'calendar' || S.calYm !== ym) return;
+  app.innerHTML = calendarView(cal, st);
+  calShrinkOverflow();
+  app.querySelectorAll('[data-cal-view]').forEach(el => el.onclick = () => { setCalPrefs({ ...calPrefs(), view: el.dataset.calView }); return renderCalendar(); });
+  const move = delta => { const [y, m] = ym.split('-').map(Number); const next = calDate(new Date(y, m - 1 + delta, 1)).slice(0, 7); if (next >= cal.range.min && next <= cal.range.max) { S.calYm = next; return renderCalendar(); } };
+  $('#cal-prev').onclick = () => move(-1); $('#cal-next').onclick = () => move(1);
+  if ($('#cal-money')) $('#cal-money').onclick = () => go('status', { tab: 'month', year: Number(ym.slice(0, 4)), month: Number(ym.slice(5, 7)) });
+  app.querySelectorAll('[data-cal-date]').forEach(el => el.onclick = () => { if (!el.disabled) S.bulk ? selectBulkDay(el.dataset.calDate) : openCalendarDay(el.dataset.calDate); });
+  if ($('#cal-feed')) $('#cal-feed').onclick = () => { go('settings'); $('#calfeed').scrollIntoView(); };
+  if ($('#bulk-open')) $('#bulk-open').onclick = openBulk;
+  if (S.bulk) { bindBulk(); scheduleBulkPreview(); }
+}
+
+/* ====== まとめて入れる ====== */
+async function openBulk() {
+  const wp = S.init.workplaces.find(w => w.active);
+  if (!wp) { toast('先に設定画面でバイト先を登録してください'); return; }
+  try {
+    await loadPatterns();
+    S.bulk = { workplaceId: wp.workplaceId, pick: (wpPatterns(wp.workplaceId)[0] || {}).patternId || 'custom', custom: { start: '', end: '', breakMin: '', register: false, name: '' }, days: {} };
+    await renderCalendar();
+  } catch (e) { toast(e.message); }
+}
+function bulkHeadHtml() {
+  const b = S.bulk, ps = wpPatterns(b.workplaceId), c = b.custom;
+  return '<div class="card"><div class="field"><label>バイト先</label><select id="bulk-wp">' + S.init.workplaces.filter(w => w.active).map(w => '<option value="' + esc(w.workplaceId) + '"' + (w.workplaceId === b.workplaceId ? ' selected' : '') + '>' + esc(w.name) + '</option>').join('') + '</select></div><p class="tiny muted">いま選んでいるパターン</p>' + [true, false].map(shop => { const list = ps.filter(p => p.shop === shop); return list.length ? '<p class="tiny muted">' + (shop ? 'お店のパターン' : '自分のパターン') + '</p><div class="chips">' + list.map(p => '<button class="chip' + (b.pick === p.patternId ? ' on' : '') + '" data-pick="' + esc(p.patternId) + '">' + esc(p.name + ' ' + calTime(p)) + '</button>').join('') + '</div>' : ''; }).join('') + '<button class="chip' + (b.pick === 'custom' ? ' on' : '') + '" data-pick="custom">時間を入れる</button>' + (!ps.length ? '<p class="tiny muted">パターンは、設定のバイト先の画面で登録できます</p>' : '') + (b.pick === 'custom' ? '<div class="field"><label>開始</label>' + timeField('bulk-start', c.start, '例 1730') + '</div><div class="field"><label>終了</label>' + timeField('bulk-end', c.end, '例 2230') + '</div><div class="field"><label>休憩（分）<span class="hint">空欄なら法律で決まった最低の休憩</span></label><input id="bulk-break" type="number" min="0" value="' + esc(c.breakMin) + '"></div><label class="check"><input type="checkbox" id="bulk-reg"' + (c.register ? ' checked' : '') + '>この時間をパターンに登録する</label><div id="bulk-name-wrap"' + (c.register ? '' : ' hidden') + '><input id="bulk-name" placeholder="パターンの名前（例：早番）" value="' + esc(c.name) + '"></div>' : '') + '</div>';
+}
+function bulkItems() { return Object.keys(S.bulk.days).sort().map(date => { const v = S.bulk.days[date]; return v.patternId ? { date, patternId: v.patternId } : Object.assign({ date }, v.custom); }); }
+function bulkSummaryHtml(preview, error) {
+  const b = S.bulk;
+  if (!Object.keys(b.days).length) return '<div class="tiny muted">日付をタップすると、いま選んでいるパターンが入ります</div>';
+  const groups = new Map();
+  const key = v => v.patternId || calTime(v.custom);
+  Object.values(b.days).forEach(v => groups.set(key(v), (groups.get(key(v)) || 0) + 1));
+  const ordered = wpPatterns(b.workplaceId).filter(p => groups.has(p.patternId)).map(p => [p.name, groups.get(p.patternId)]);
+  for (const [k, n] of groups) if (!wpPatterns(b.workplaceId).some(p => p.patternId === k)) ordered.push([k, n]);
+  return '<div>' + ordered.map(([name, n]) => esc(name) + ' ' + n + '日').join('・') + '</div>' + (error ? '<div class="err">' + esc(error) + '</div>' : '<div>給料の見込み ' + (preview ? yen(preview.pay) : '…') + '</div>');
+}
+function scheduleBulkPreview() {
+  clearTimeout(bulkTimer); const revision = ++bulkRevision, b = S.bulk;
+  if (!b || !Object.keys(b.days).length) return;
+  const data = { workplaceId: b.workplaceId, items: bulkItems() };
+  bulkTimer = setTimeout(async () => {
+    try { const r = await api('previewPlans', data); if (revision === bulkRevision && S.bulk === b && S.page === 'calendar' && $('#bulk-summary')) $('#bulk-summary').innerHTML = bulkSummaryHtml(r); }
+    catch (e) { if (revision === bulkRevision && S.bulk === b && S.page === 'calendar' && $('#bulk-summary')) $('#bulk-summary').innerHTML = bulkSummaryHtml(null, e.message); }
+  }, 350);
+}
+function writeBulkDay(date) {
+  const b = S.bulk, p = bulkPick();
+  if (b.pick === 'custom' && (!p.start || !p.end)) { toast('開始と終了の時刻を入れてください'); return false; }
+  if (!bulkAllowed(date, S.cal[S.calYm])) return false;
+  b.days[date] = b.pick === 'custom' ? { custom: { start: p.start, end: p.end, breakMin: p.breakMin } } : { patternId: b.pick };
+  return true;
+}
+function selectBulkDay(date) {
+  if (!bulkAllowed(date, S.cal[S.calYm])) return;
+  if (!S.bulk.days[date]) { if (writeBulkDay(date)) renderCalendar(); return; }
+  showCalSheet(sheetHtml('bulk-day', '<h3>' + calHeading(date) + '</h3><p>' + esc(bulkLabel(S.bulk.days[date])) + '</p><button class="btn btn-primary" id="bulk-day-change">いま選んでいるパターンに替える</button><button class="btn btn-line" id="bulk-day-remove">外す</button><button class="btn btn-line" id="bulk-day-close">閉じる</button>'));
+  $('#bulk-day-change').onclick = () => { if (writeBulkDay(date)) renderCalendar(); };
+  $('#bulk-day-remove').onclick = () => { delete S.bulk.days[date]; renderCalendar(); };
+  $('#bulk-day-close').onclick = () => { $('#bulk-day').hidden = true; };
+}
+function changeBulkWorkplace(id) {
+  if (Object.keys(S.bulk.days).length && !confirm('バイト先を変えると、選んだ日がすべて外れます。変えますか？')) return false;
+  S.bulk.workplaceId = id; S.bulk.days = {}; S.bulk.pick = (wpPatterns(id)[0] || {}).patternId || 'custom'; return true;
+}
+function closeBulk() {
+  if (Object.keys(S.bulk.days).length && !confirm('選んだ日は保存されません。やめますか？')) return;
+  S.bulk = null; clearTimeout(bulkTimer); ++bulkRevision; renderCalendar();
+}
+function bindBulk() {
+  $('#bulk-close').onclick = closeBulk;
+  $('#bulk-wp').onchange = e => { changeBulkWorkplace(e.target.value); renderCalendar(); };
+  app.querySelectorAll('[data-pick]').forEach(el => el.onclick = () => { S.bulk.pick = el.dataset.pick; renderCalendar(); });
+  ['start', 'end', 'break'].forEach(k => { if ($('#bulk-' + k)) $('#bulk-' + k).oninput = e => { S.bulk.custom[k === 'break' ? 'breakMin' : k] = k === 'break' ? e.target.value : timeValue('bulk-' + k) || ''; refreshBulkAvailability(); }; });
+  bindTimeFields(id => { S.bulk.custom[id === 'bulk-start' ? 'start' : 'end'] = timeValue(id) || ''; refreshBulkAvailability(); });
+  if ($('#bulk-reg')) $('#bulk-reg').onchange = e => { S.bulk.custom.register = e.target.checked; $('#bulk-name-wrap').hidden = !e.target.checked; };
+  if ($('#bulk-name')) $('#bulk-name').oninput = e => { S.bulk.custom.name = e.target.value; };
+  $('#bulk-save').onclick = async () => { const btn = $('#bulk-save'); btn.disabled = true; try { await saveBulk(); } finally { if (S.bulk) btn.disabled = false; } };
+}
+function refreshBulkAvailability() {
+  app.querySelectorAll('[data-cal-date]').forEach(el => { const date = el.dataset.calDate, disabled = date.slice(0, 7) !== S.calYm || !bulkAllowed(date, S.cal[S.calYm]); el.disabled = disabled; el.classList.toggle('cal-disabled', disabled); });
+}
+function conflictSheetHtml(conflicts, rest) {
+  const wp = S.init.workplaces.find(w => w.workplaceId === S.bulk.workplaceId);
+  const describe = p => [p.name || '単発', p.patternName, p.start ? calTime(p) : '時刻なし'].filter(Boolean).join(' ');
+  return sheetHtml('conflict-sheet', '<h3>次の日には、もう予定があります</h3>' + conflicts.map(c => {
+    const v = S.bulk.days[c.date], p = v.patternId ? (S.patterns || []).find(p => p.patternId === v.patternId) : v.custom;
+    return '<p><b>' + calHeading(c.date) + '</b><br><span class="tiny">' + c.existing.map(p => 'いまの予定：' + esc(describe(p))).join('<br>') + '<br>新しく入れる：' + esc(describe({ ...p, name: wp ? wp.name : '単発', patternName: p.name || '' })) + '</span></p>';
+  }).join('') + '<button class="btn btn-primary" data-conflict="replace">置き換える</button><button class="btn btn-line" data-conflict="add">足す</button><button class="btn btn-line" data-conflict="skip">その日はやめる</button>' + (rest ? '<p class="tiny muted">ほかの' + rest + '日は、そのまま保存します。</p>' : ''));
+}
+async function saveBulk(onConflict) {
+  try {
+    const b = S.bulk, c = b.custom;
+    if (b.pick === 'custom' && $('#bulk-start')) {
+      if (!validateTimeFields(['bulk-start', 'bulk-end'])) throw new Error('時刻の入れ方を確かめてください');
+      c.start = timeValue('bulk-start'); c.end = timeValue('bulk-end');
+    }
+    if (!onConflict && c.register && Object.values(b.days).some(v => v.custom)) {
+      const previous = new Set((S.patterns || []).map(p => p.patternId));
+      const r = await api('savePattern', { workplaceId: b.workplaceId, name: c.name, start: c.start, end: c.end, breakMin: c.breakMin });
+      S.patterns = r.patterns;
+      const p = r.patterns.find(p => !previous.has(p.patternId) && p.workplaceId === b.workplaceId);
+      if (!p) throw new Error('登録したパターンを読み込めませんでした');
+      Object.keys(b.days).forEach(date => { const v = b.days[date].custom; if (v && v.start === c.start && v.end === c.end && String(v.breakMin) === String(c.breakMin)) b.days[date] = { patternId: p.patternId }; });
+      c.register = false;
+    }
+    const data = { workplaceId: b.workplaceId, items: bulkItems() };
+    if (onConflict) data.onConflict = onConflict;
+    const r = await api('savePlans', data);
+    if (r.conflicts && r.conflicts.length) {
+      showCalSheet(conflictSheetHtml(r.conflicts, data.items.length - r.conflicts.length));
+      $('#cal-sheets').querySelectorAll('[data-conflict]').forEach(el => el.onclick = async () => {
+        const buttons = $('#cal-sheets').querySelectorAll('[data-conflict]'); buttons.forEach(b => { b.disabled = true; });
+        try { await saveBulk(el.dataset.conflict); } finally { buttons.forEach(b => { b.disabled = false; }); }
+      });
+      return;
+    }
+    invalidate(); toast('予定に保存しました（' + r.saved + '日分）'); S.bulk = null; clearTimeout(bulkTimer); ++bulkRevision; await renderCalendar();
+  } catch (e) { toast(e.message); }
+}
+
 /* ====== 手入力・修正（勤務） ====== */
 function findShift(id) {
   for (const y of Object.keys(S.status)) for (const m of S.status[y].months) for (const it of m.items) {
@@ -570,22 +995,27 @@ function findShift(id) {
   }
   return null;
 }
-function openShift(id) { S.editShift = findShift(id); go('input'); }
+function openShift(id) { S.editShift = findShift(id); S.editPlan = null; go('input'); }
+async function openPlan(id) {
+  const p = (await api('plan', { planId: id })).plan;
+  S.editPlan = Object.assign({}, p, { origStart: p.start, origEnd: p.end }); S.editShift = null; go('input');
+}
 
 async function renderInput() {
-  const wps = S.init.workplaces.filter(w => w.active || (S.editShift && w.workplaceId === S.editShift.workplaceId));
-  const s = S.editShift;
+  const mode = S.editShift && S.editShift.shiftId ? 'shift' : S.editPlan && S.editPlan.planId ? 'plan' : 'new';
+  const wps = S.init.workplaces.filter(w => w.active || (S.editShift && w.workplaceId === S.editShift.workplaceId) || (S.editPlan && w.workplaceId === S.editPlan.workplaceId));
+  const s = mode === 'plan' ? S.editPlan : S.editShift;
   const today = S.init.today;
   const f = s ? {
     excluded: !!s.excluded, kind: s.kind, workplaceId: s.workplaceId, date: s.date,
-    start: s.start ? s.start.slice(11) : '', end: s.end ? s.end.slice(11) : '',
-    breakMin: s.breaks ? String(breakMinOf(s.breaks)) : (s.shiftId ? '0' : ''), dailyWage: s.dailyWage || '', transport: s.transport || '', memo: s.memo || '', payDate: '',
+    start: s.start ? (mode === 'plan' ? s.start : s.start.slice(11)) : '', end: s.end ? (mode === 'plan' ? s.end : s.end.slice(11)) : '',
+    breakMin: mode === 'plan' ? s.breakMin : s.breaks ? String(breakMinOf(s.breaks)) : (s.shiftId ? '0' : ''), dailyWage: s.dailyWage || '', transport: s.transport || '', memo: s.memo || '', payDate: mode === 'plan' ? s.payDateInput || '' : '',
   } : { excluded: false, kind: '時間', workplaceId: (wps[0] || {}).workplaceId || '', date: today, start: '', end: '', breakMin: '', dailyWage: '', transport: '', memo: '', payDate: '' };
 
-  if (!wps.length && f.kind === '時間') {
+  if (!wps.length && f.kind === '時間' && mode !== 'plan') {
     app.innerHTML = '<div class="card"><h2>手入力</h2><p class="small">先に設定画面でバイト先を登録してください。</p><button class="btn btn-primary" onclick="go(\'settings\')">設定を開く</button>' +
       '<p class="small muted" style="margin:12px 0 6px">バイト先を決めずに単発バイトだけ入力することもできます。</p><button class="btn btn-line" id="spot-only">単発バイトを入力</button></div>';
-    $('#spot-only').onclick = () => { S.editShift = { kind: '単発', workplaceId: '', date: today, start: '', end: '', breaks: '', dailyWage: '', transport: '', memo: '' }; S.editShift.shiftId = ''; renderInput(); };
+    $('#spot-only').onclick = () => { S.editPlan = null; S.editShift = { kind: '単発', workplaceId: '', date: today, start: '', end: '', breaks: '', dailyWage: '', transport: '', memo: '' }; S.editShift.shiftId = ''; renderInput(); };
     return;
   }
 
@@ -593,13 +1023,14 @@ async function renderInput() {
     wps.map(w => '<option value="' + esc(w.workplaceId) + '"' + (w.workplaceId === f.workplaceId ? ' selected' : '') + '>' + esc(w.name) + (w.active ? '' : '（やめた）') + '</option>').join('');
 
   app.innerHTML =
-    '<div class="top"><div class="top-row"><div style="width:40px"></div><div class="top-title">' + (s && s.shiftId ? '勤務の修正' : '勤務の入力') + '</div><div style="width:40px"></div></div></div>' +
-    '<div class="card"><div class="seg" id="kind"><button data-k="時間" class="' + (f.kind === '時間' ? 'on' : '') + '">時間で入力</button><button data-k="単発" class="' + (f.kind === '単発' ? 'on' : '') + '">単発（日給）</button></div>' +
+    '<div class="top"><div class="top-row"><div style="width:40px"></div><div class="top-title" id="f-title">' + (mode === 'plan' ? '予定の修正' : mode === 'shift' ? '勤務の修正' : '勤務の入力') + '</div><div style="width:40px"></div></div></div>' +
+    '<div class="card">' + (mode === 'shift' && isPlanTime(s.date, f.start) ? '<div class="notice n-warn small">まだ始まっていない勤務の実績です。日付や時刻を直すか、削除して予定として入れ直してください</div>' : '') + '<div class="seg" id="kind"><button data-k="時間" class="' + (f.kind === '時間' ? 'on' : '') + '">時間で入力</button><button data-k="単発" class="' + (f.kind === '単発' ? 'on' : '') + '">単発（日給）</button></div>' +
     '<div style="margin-top:6px">' +
     '<div class="field"><label>勤務先</label><select id="f-wp">' + wpOptions + '</select></div>' +
     '<div class="field"><label>勤務日</label><input type="date" id="f-date" value="' + esc(f.date) + '"></div>' +
-    '<div class="field"><label>開始' + (f.kind === '単発' ? '<span class="hint">任意</span>' : '') + '</label><input type="time" id="f-start" value="' + esc(f.start) + '"></div>' +
-    '<div class="field"><label>終了<span class="hint" id="f-next"></span></label><input type="time" id="f-end" value="' + esc(f.end) + '"></div>' +
+    (mode === 'new' ? '<div class="notice n-info small" id="f-plan-note" hidden>これからの勤務なので、予定として保存します</div>' : '') +
+    '<div class="field"><label>開始' + (f.kind === '単発' ? '<span class="hint">任意</span>' : '') + '</label>' + timeField('f-start', f.start, '例 1730') + '</div>' +
+    '<div class="field"><label>終了<span class="hint" id="f-next"></span></label>' + timeField('f-end', f.end, '例 2230') + '</div>' +
     '<div class="field"><label>休憩（分）<span class="hint" id="f-bhint"></span></label><div style="width:60%;max-width:220px">' +
     '<input type="number" inputmode="numeric" id="f-break" value="' + esc(f.breakMin) + '" placeholder="初期値" style="width:100%">' +
     '<div class="chips" style="margin-top:6px">' + [0, 30, 45, 60, 90].map(n => '<button class="chip" data-b="' + n + '">' + n + '</button>').join('') + '</div></div></div>' +
@@ -610,21 +1041,33 @@ async function renderInput() {
         '<div class="field"><label>支給日<span class="hint">空欄なら勤務日・設定から</span></label><input type="date" id="f-paydate" value="' + esc(f.payDate) + '"></div>'
       : '') +
     '<div class="field"><label>メモ</label><input type="text" id="f-memo" value="' + esc(f.memo) + '" placeholder="未入力" style="text-align:left"></div></div>' +
-    excludeField('f-excl', f.excluded, 'オンにすると、記録は残したまま、この画面の『目標まであと○円』の計算に入れません') +
+    '<div id="f-excl-wrap">' + excludeField('f-excl', f.excluded, 'オンにすると、記録は残したまま、この画面の『目標まであと○円』の計算に入れません') + '</div>' +
+    '<div class="tiny" id="f-plan-wp" style="color:#23407A"></div>' +
     '<div class="preview" id="f-prev"><span class="muted small">時刻を入れると給料を計算します</span></div>' +
     '<div class="err" id="f-err"></div>' +
-    '<div class="btn-row"><button class="btn btn-primary" id="f-save">' + (s && s.shiftId ? '修正を保存' : '保存する') + '</button></div>' +
-    (s && s.shiftId ? '<button class="btn btn-danger" id="f-del" style="margin-top:6px">この勤務を削除</button>' : '') +
+    '<div id="f-conflict" hidden></div>' +
+    '<div class="btn-row"><button class="btn btn-primary" id="f-save">' + (mode !== 'new' ? '修正を保存' : '保存する') + '</button></div>' +
+    (mode === 'plan' ? '<button class="btn btn-danger" id="f-del">この予定を消す</button>' : s && s.shiftId ? '<button class="btn btn-danger" id="f-del" style="margin-top:6px">この勤務を削除</button>' : '') +
     '</div>';
 
   const val = () => ({
     excluded: $('#f-excl').checked, shiftId: s && s.shiftId || '', kind: f.kind, workplaceId: $('#f-wp').value, date: $('#f-date').value,
-    start: $('#f-start').value, end: $('#f-end').value, breakMin: $('#f-break').value,
+    start: timeValue('f-start') || '', end: timeValue('f-end') || '', breakMin: $('#f-break').value,
     dailyWage: $('#f-wage') ? $('#f-wage').value : '', transport: $('#f-trans') ? $('#f-trans').value : '',
     payDate: $('#f-paydate') ? $('#f-paydate').value : '', memo: $('#f-memo').value,
   });
 
-  const updateExcludeHint = () => excludeHint('f-excl', $('#f-wp').value, s && s.flagUnused);
+  const applyMode = () => {
+    const planned = mode === 'plan' || (mode === 'new' && isPlanTime($('#f-date').value, timeValue('f-start') || ''));
+    $('#f-title').textContent = mode === 'shift' ? '勤務の修正' : mode === 'plan' ? '予定の修正' : planned ? '予定の入力' : '勤務の入力';
+    if ($('#f-plan-note')) $('#f-plan-note').hidden = !planned;
+    $('#f-excl-wrap').hidden = planned;
+    $('#f-save').textContent = mode !== 'new' ? '修正を保存' : planned ? '予定に保存' : '保存する';
+    const wp = S.init.workplaces.find(w => w.workplaceId === $('#f-wp').value);
+    $('#f-plan-wp').textContent = planned && wp && wp.excluded ? 'このバイト先は、設定でまとめて外しています' : '';
+    return planned;
+  };
+  const updateExcludeHint = () => { excludeHint('f-excl', $('#f-wp').value, s && s.flagUnused); applyMode(); };
   $('#f-wp').addEventListener('change', updateExcludeHint);
   $('#f-excl').onchange = async e => {
     const el = e.target, excluded = el.checked;
@@ -638,6 +1081,11 @@ async function renderInput() {
   updateExcludeHint();
 
   document.querySelectorAll('#kind button').forEach(b => b.onclick = () => {
+    if (mode === 'plan') {
+      S.editPlan = Object.assign({}, S.editPlan, val(), { kind: b.dataset.k, breakMin: val().breakMin, payDateInput: val().payDate });
+      S.editShift = null; renderInput(); return;
+    }
+    S.editPlan = null;
     S.editShift = Object.assign({}, s || {}, val(), { kind: b.dataset.k, start: val().start ? val().date + ' ' + val().start : '', end: val().end ? val().date + ' ' + val().end : '', breaks: val().breakMin ? val().breakMin + '分' : '' });
     renderInput();
   });
@@ -645,12 +1093,14 @@ async function renderInput() {
 
   let timer;
   const update = () => {
+    applyMode();
     const v = val();
     document.querySelectorAll('[data-b]').forEach(b => b.classList.toggle('on', v.breakMin !== '' && Number(v.breakMin) === Number(b.dataset.b)));
     $('#f-next').textContent = v.start && v.end && v.end <= v.start ? '翌日' : '';
     clearTimeout(timer);
-    const ready = v.kind === '単発' ? Number(v.dailyWage) > 0 : (v.workplaceId && v.date && v.start && v.end);
-    if (!ready) { $('#f-bhint').textContent = ''; $('#f-bwarn').textContent = ''; $('#f-prev').innerHTML = '<span class="muted small">' + (v.kind === '単発' ? '日給を入れると集計に入る金額を表示します' : '時刻を入れると給料を計算します') + '</span>'; return; }
+    const timesValid = timeValue('f-start') !== null && timeValue('f-end') !== null;
+    const ready = timesValid && (v.kind === '単発' ? Number(v.dailyWage) > 0 : (v.workplaceId && v.date && v.start && v.end));
+    if (!ready) { $('#f-bhint').textContent = ''; $('#f-bwarn').textContent = ''; $('#f-prev').innerHTML = '<span class="muted small">' + (timesValid && v.kind === '単発' ? '日給を入れると集計に入る金額を表示します' : '時刻を入れると給料を計算します') + '</span>'; return; }
     timer = setTimeout(async () => {
       try {
         const p = await api('preview', v);
@@ -665,21 +1115,58 @@ async function renderInput() {
     }, 350);
   };
   app.querySelectorAll('input,select').forEach(el => el.addEventListener('input', update));
+  bindTimeFields(() => update());
   update();
 
+  const savePlan = async (v, onConflict) => {
+    const payload = Object.assign({}, v, { planId: mode === 'plan' ? s.planId : '',
+      patternName: mode === 'plan' && v.start === s.origStart && v.end === s.origEnd ? s.patternName : '' });
+    delete payload.excluded; delete payload.shiftId;
+    if (onConflict) payload.onConflict = onConflict;
+    const r = await api('savePlan', payload);
+    if (r.conflicts && r.conflicts.length) {
+      const describe = p => [p.name || '単発', p.patternName, p.start && p.end ? p.start + '〜' + p.end : '時刻なし'].filter(Boolean).join(' ');
+      const wp = S.init.workplaces.find(w => w.workplaceId === v.workplaceId);
+      $('#f-conflict').hidden = false;
+      $('#f-conflict').innerHTML = '<div class="notice n-warn small"><b>次の日には、もう予定があります</b>' + r.conflicts.map(c =>
+        '<p><b>' + Number(c.date.slice(5, 7)) + '月' + Number(c.date.slice(8)) + '日（' + wd(c.date) + '）</b><br>' +
+        c.existing.map(p => 'いまの予定：' + esc(describe(p))).join('<br>') + '<br>新しく入れる：' + esc(describe(Object.assign({}, v, { name: wp ? wp.name : '単発', patternName: payload.patternName }))) + '</p>').join('') +
+        '<button class="btn btn-line" id="f-replace">置き換える</button><button class="btn btn-line" id="f-add">足す</button><button class="btn btn-line" id="f-cancel">やめる</button></div>';
+      const retry = async action => {
+        try { await savePlan(v, action); }
+        catch (e) { $('#f-err').textContent = e.message; applyMode(); }
+      };
+      $('#f-replace').onclick = () => retry('replace');
+      $('#f-add').onclick = () => retry('add');
+      $('#f-cancel').onclick = () => { $('#f-conflict').hidden = true; };
+      return;
+    }
+    invalidate(); toast('予定に保存しました'); S.editPlan = null;
+    returnToCalendar(v.date);
+  };
   $('#f-save').onclick = async () => {
     const btn = $('#f-save'); btn.disabled = true;
     try {
+      if (!validateTimeFields(['f-start', 'f-end'])) throw new Error('時刻の入れ方を確かめてください');
+      if (applyMode()) { await savePlan(val()); return; }
       const r = await api('saveShift', val());
       invalidate(); toast('保存しました（' + yen(r.pay) + '）');
       const d = val().date;
       S.editShift = null;
-      go('status', { tab: 'month', year: Number(d.slice(0, 4)), month: Number(d.slice(5, 7)) });
-    } catch (e) { $('#f-err').textContent = e.message; btn.disabled = false; }
+      if (S.back === 'calendar') returnToCalendar(d);
+      else go('status', { tab: 'month', year: Number(d.slice(0, 4)), month: Number(d.slice(5, 7)) });
+    } catch (e) { $('#f-err').textContent = e.message; applyMode(); }
+    finally { btn.disabled = false; }
   };
   if ($('#f-del')) $('#f-del').onclick = async () => {
+    if (mode === 'plan') {
+      if (!confirm('この予定を消しますか？')) return;
+      try { await api('deletePlan', { planId: s.planId }); invalidate(); toast('予定を消しました'); S.editPlan = null; returnToCalendar(s.date); }
+      catch (e) { $('#f-err').textContent = e.message; }
+      return;
+    }
     if (!confirm('この勤務を削除しますか？')) return;
-    try { await api('deleteShift', { shiftId: s.shiftId }); invalidate(); toast('削除しました'); S.editShift = null; go('edit'); }
+    try { await api('deleteShift', { shiftId: s.shiftId }); invalidate(); toast('削除しました'); S.editShift = null; if (S.back === 'calendar') returnToCalendar(s.date); else go('edit'); }
     catch (e) { $('#f-err').textContent = e.message; }
   };
 }
@@ -775,7 +1262,63 @@ async function renderPayslipForm() {
 }
 
 /* ====== 設定 ====== */
+async function loadCalendarFeed() {
+  try {
+    S.feed = await api('calendarFeed');
+    if (S.page === 'settings') renderCalendarFeed();
+  } catch (e) { toast(e.message); }
+}
+function renderCalendarFeed() {
+  const f = S.feed, card = $('#feed-card');
+  if (!f || !card) return;
+  card.innerHTML = '<div class="field"><label>シフトをカレンダーアプリに出す</label><label class="switch"><input type="checkbox" id="feed-on"' + (f.on ? ' checked' : '') + '><span></span></label></div>' +
+    (f.on ? '<p class="notice n-warn small">カレンダーアプリには、バイト先の名前（あなたが付けた名前）とパターンの名前が出ます。URLを知っている人には働く場所も分かるので、お店の名前をそのまま付けている人は気をつけてください。名前は設定のバイト先の画面で変えられます</p>' +
+    '<textarea id="feed-url" readonly rows="3" style="width:100%;box-sizing:border-box;font-size:12px;word-break:break-all">' + esc(CONFIG.API_URL + '?cal=' + f.token) + '</textarea>' +
+    '<button class="btn btn-line" id="feed-copy" style="margin-top:8px">URLをコピー</button>' +
+    '<p class="tiny">このURLを知っている人は、だれでもあなたのシフトを見られます。人に教えたり、スクショで送ったりしないでください。</p>' +
+    accordion('feed-iphone', 'iPhoneに追加する方法', '<p>1. 上の「URLをコピー」を押す</p><p>2. iPhoneの「カレンダー」アプリを開き、下の「カレンダー」→「カレンダーを追加」→「照会カレンダーを追加」</p><p>3. URLを貼って「照会」→「追加」</p>') +
+    accordion('feed-google', 'Googleカレンダーに追加する方法', '<p>Googleカレンダーへの追加は、パソコンのブラウザでだけできます。パソコンでGoogleカレンダーを開き、「他のカレンダー」の「＋」→「URLで追加」にURLを貼ってください。追加すると、スマホのGoogleカレンダーにも出ます</p>') +
+    accordion('feed-timetree', 'TimeTreeで見る方法', '<p>先にiPhoneのカレンダーに追加してください。そのあとTimeTreeで、カレンダーの画面のトグルのアイコン →「表示するフィルターを選択」で「INCOVIA シフト」をオンにします。TimeTreeでは自分にだけ見え、共有している人には見えません</p>') +
+    '<p class="tiny muted">カレンダーアプリへの反映には時間がかかることがあります（とくにGoogleカレンダー）</p>' +
+    '<p class="tiny muted">' + (f.lastReadAt ? '最後にカレンダーが読みにきた時刻：' + esc(feedReadText(f.lastReadAt)) : 'まだカレンダーから読みにきていません') + '</p>' +
+    '<button class="text-link" id="feed-renew">URLを作り直す</button>' : '<p class="tiny muted">iPhoneのカレンダーやGoogleカレンダーで、シフトが見られます。金額は出しません</p>');
+  $('#feed-on').onchange = async e => {
+    const el = e.target, on = el.checked;
+    if (!on && !confirm('オフにすると、今のURLは使えなくなります。カレンダーアプリに追加したカレンダーは空になります。オフにしますか？')) { el.checked = true; return; }
+    el.disabled = true;
+    try { S.feed = await api('setCalendarFeed', { on }); renderCalendarFeed(); }
+    catch (e) { el.checked = !on; toast(e.message); }
+    finally { el.disabled = false; }
+  };
+  if (!f.on) return;
+  const field = $('#feed-url');
+  field.style.height = 'auto'; field.style.height = field.scrollHeight + 'px';
+  card.querySelectorAll('.acc-head').forEach(h => h.onclick = () => h.parentNode.classList.toggle('open'));
+  $('#feed-copy').onclick = copyCalendarFeed;
+  $('#feed-renew').onclick = async () => {
+    if (!confirm('作り直すと、今のURLは使えなくなります。カレンダーアプリには新しいURLでもう一度追加してください。')) return;
+    const el = $('#feed-renew'); el.disabled = true;
+    try { S.feed = await api('renewCalendarFeed'); renderCalendarFeed(); toast('作り直しました'); }
+    catch (e) { toast(e.message); }
+    finally { el.disabled = false; }
+  };
+}
+function feedReadText(value) {
+  const m = String(value).match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/);
+  return m ? Number(m[2]) + '/' + Number(m[3]) + ' ' + m[4] : value;
+}
+async function copyCalendarFeed() {
+  const field = $('#feed-url');
+  try { await navigator.clipboard.writeText(field.value); toast('コピーしました'); return; } catch (e) { }
+  try {
+    field.focus(); field.select(); field.setSelectionRange(0, field.value.length);
+    if (document.execCommand('copy')) { toast('コピーしました'); return; }
+  } catch (e) { }
+  toast('コピーできませんでした。上の欄を長押ししてコピーしてください。');
+}
+
 function renderSettings() {
+  const prefs = calPrefs();
   const u = S.init.user;
   const wps = S.init.workplaces;
   app.innerHTML =
@@ -786,6 +1329,11 @@ function renderSettings() {
     '<div class="chips" style="padding:8px 0 4px">' + [[1590000, '159万'], [1500000, '150万'], [1300000, '130万'], [1780000, '178万']].map(c => '<button class="chip" data-t="' + c[0] + '">' + c[1] + '</button>').join('') + '</div>' +
     '<div class="field"><label>交通費を含めて判定<span class="hint">社会保険の扶養などで使う場合はオン</span></label><label class="switch"><input type="checkbox" id="s-trans"' + (u.includeTransport ? ' checked' : '') + '><span></span></label></div>' +
     '<div class="err" id="s-err"></div><button class="btn btn-primary" id="s-save" style="margin-top:10px">保存する</button></div>' +
+    '<div class="section-title">カレンダーの表示</div><div class="card" style="margin-top:4px">' +
+    '<div class="field"><label>マスの出し方<span class="hint">カレンダーの上の切り替えと同じです</span></label></div><div class="seg" id="s-calview">' + Object.keys(CAL_VIEW_SETTING_LABELS).map(view => '<button data-s-calview="' + view + '"' + (prefs.view === view ? ' class="on"' : '') + '>' + esc(CAL_VIEW_SETTING_LABELS[view]) + '</button>').join('') + '</div>' +
+    '<div class="field"><label>入り時間を出す<span class="hint">カレンダーのマスに、勤務と予定の始まる時刻を出します</span></label><label class="switch"><input type="checkbox" id="s-caltime"' + (prefs.time ? ' checked' : '') + '><span></span></label></div>' +
+    '<p class="tiny muted">マスには、バイト先の名前の初めの4文字ほどが出ます。短い名前にすると見やすくなります</p><p class="tiny muted">この表示の設定は、このスマホにだけ保存されます</p></div>' +
+    '<div class="section-title" id="calfeed">カレンダーアプリに出す</div><div class="card" id="feed-card" style="margin-top:4px"><p class="tiny muted">読み込み中…</p></div>' +
     '<div class="section-title">バイト先</div><div class="card" style="margin-top:4px;padding:4px 14px">' +
     (wps.length ? wps.map(w => '<div class="list-row" data-wp="' + esc(w.workplaceId) + '"><div class="grow"><b>' + esc(w.name) + '</b> ' +
       (w.excluded ? '<span class="badge bdg-out">外した</span> ' : '') + (w.presetId ? '<span class="badge b-ok">プリセット</span> ' : '') + (w.active ? '' : '<span class="badge b-est">やめた</span>') +
@@ -809,6 +1357,13 @@ function renderSettings() {
     '<div class="err" id="s-code-err2"></div><button class="btn btn-primary" id="s-code-add" style="margin-top:8px">追加する</button></div>' +
     '</div></div>';
 
+  loadCalendarFeed();
+  app.querySelectorAll('[data-s-calview]').forEach(el => el.onclick = () => {
+    setCalPrefs({ ...calPrefs(), view: el.dataset.sCalview });
+    app.querySelectorAll('[data-s-calview]').forEach(b => b.classList.toggle('on', b.dataset.sCalview === calPrefs().view));
+    toast('変更しました');
+  });
+  $('#s-caltime').onchange = () => { setCalPrefs({ ...calPrefs(), time: $('#s-caltime').checked }); toast('変更しました'); };
   document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { $('#s-target').value = b.dataset.t; });
   document.querySelectorAll('[data-doc]').forEach(el => el.onclick = () => { S.doc = el.dataset.doc; go('doc'); });
   $('#s-del').onclick = () => go('deleteAll');
@@ -872,11 +1427,60 @@ function wageCard(w, i) {
     (!w.open ? '<div class="tiny muted">' + esc(wageSummary(w)) + '</div>' : '') +
     '<button class="text-link" data-wage-toggle="' + i + '">' + (w.open ? '− 条件を閉じる' : '＋ 条件を追加') + '</button>' +
     '<div' + (w.open ? '' : ' hidden') + '><div class="tiny" style="margin-top:12px;color:var(--sub)">時間指定</div><div class="wage-times">' +
-    '<input type="time" id="w-' + i + '-start" value="' + esc(w.start) + '"><span>〜</span><input type="time" id="w-' + i + '-end" value="' + esc(w.end) + '">' +
+    timeField('w-' + i + '-start', w.start, '例 2200') + '<span>〜</span>' + timeField('w-' + i + '-end', w.end, '例 2200') +
     '<button class="text-link tiny" data-wage-clear="' + i + '">時間指定なし</button></div>' +
     '<p class="tiny muted">22:00〜05:00のように、日をまたぐ時間も指定できます</p><div class="tiny" style="color:var(--sub)">曜日指定</div><div class="chips">' +
     [[1, '月'], [2, '火'], [3, '水'], [4, '木'], [5, '金'], [6, '土'], [0, '日'], ['holiday', '祝']].map(([d, n]) => '<button class="chip ' + ((d === 'holiday' ? w.holiday : w.days.includes(d)) ? 'on' : '') + '" data-wage-day="' + i + '" data-day="' + d + '">' + n + '</button>').join('') +
     '</div><p class="tiny muted">日をまたぐ勤務は、出勤した日の曜日で計算します</p></div></div>';
+}
+
+/* ====== 設定のシフトのパターン ====== */
+function patternSectionHtml(id) {
+  const ps = wpPatterns(id), own = ps.filter(p => !p.shop), shops = ps.filter(p => p.shop);
+  const detail = p => esc(calTime(p) + '・' + (p.breakMin === '' || p.breakMin == null ? '休憩は自動' : '休憩' + p.breakMin + '分'));
+  return '<div class="section-title">シフトのパターン</div><div class="card"><p class="tiny muted">よく入るシフトの時間を登録しておくと、カレンダーの『まとめて入れる』で、日付をタップするだけで予定を入れられます</p>' +
+    (S.patterns ? (shops.length ? '<p class="tiny muted">お店のパターン</p>' + shops.map(p => '<div class="list-row pt-shop"><div class="grow"><b>' + esc(p.name) + '</b><div class="tiny muted">' + detail(p) + '</div></div></div>').join('') + '<p class="tiny muted">お店のパターンは変えられません</p>' : '') +
+    '<p class="tiny muted">自分のパターン</p>' + (own.length ? own.map((p, i) => '<div class="list-row"><div class="grow" data-pt-edit="' + esc(p.patternId) + '"><b>' + esc(p.name) + '</b><div class="tiny muted">' + detail(p) + '</div></div>' + (i ? '<button class="chip" data-pt-up="' + esc(p.patternId) + '">↑</button>' : '') + (i < own.length - 1 ? '<button class="chip" data-pt-down="' + esc(p.patternId) + '">↓</button>' : '') + '</div>').join('') : '<div class="empty">まだ登録されていません</div>') +
+    (own.length < 10 ? '<button class="btn btn-line" id="pt-add" style="border:1px dashed var(--line)">＋ パターンを追加</button>' : '<p class="tiny muted">パターンはバイト先ごとに10個までです</p>') : '<p class="tiny muted">読み込み中…</p>') + '</div><div id="pt-modal-host"></div>';
+}
+function patternModalHtml(p) {
+  return '<div class="modal" id="pt-modal"><div class="modal-box"><div class="modal-head"><b>パターンの' + (p.patternId ? '編集' : '追加') + '</b><button class="text-link" id="pt-close">閉じる</button></div><div class="field"><label>名前</label><input id="pt-name" placeholder="例：早番" value="' + esc(p.name) + '"></div><div class="field"><label>開始</label>' + timeField('pt-start', p.start, '例 1730') + '</div><div class="field"><label>終了</label>' + timeField('pt-end', p.end, '例 2230') + '</div><div class="field"><label>休憩（分）<span class="hint">空欄なら法律で決まった最低の休憩</span></label><input type="number" min="0" id="pt-break" value="' + esc(p.breakMin) + '"></div><div class="err" id="pt-err"></div><button class="btn btn-primary" id="pt-save">保存する</button>' + (p.patternId ? '<button class="btn btn-danger" id="pt-del">このパターンを消す</button>' : '') + '</div></div>';
+}
+function openPatternModal(id, beforeRedraw) {
+  const p = id ? S.patterns.find(p => p.patternId === id && !p.shop) : {};
+  if (!p) return;
+  $('#pt-modal-host').innerHTML = patternModalHtml(p);
+  bindTimeFields(() => {});
+  const close = () => { $('#pt-modal').hidden = true; };
+  $('#pt-close').onclick = close;
+  const overlay = $('#pt-modal'); overlay.onclick = e => { if (e.target === overlay) close(); };
+  $('#pt-save').onclick = async () => {
+    const btn = $('#pt-save'); btn.disabled = true;
+    try {
+      if (!validateTimeFields(['pt-start', 'pt-end'])) throw new Error('時刻の入れ方を確かめてください');
+      const r = await api('savePattern', { patternId: p.patternId, workplaceId: S.editWp.workplaceId, name: $('#pt-name').value, start: timeValue('pt-start'), end: timeValue('pt-end'), breakMin: $('#pt-break').value });
+      S.patterns = r.patterns; toast('保存しました'); beforeRedraw(); close(); renderWorkplaceForm();
+    } catch (e) { $('#pt-err').textContent = e.message; } finally { btn.disabled = false; }
+  };
+  if ($('#pt-del')) $('#pt-del').onclick = async () => {
+    if (!confirm('このパターンを消しますか？入れた予定は消えません')) return;
+    const btn = $('#pt-del'); btn.disabled = true;
+    try { const r = await api('deletePattern', { patternId: p.patternId }); S.patterns = r.patterns; toast('消しました'); beforeRedraw(); close(); renderWorkplaceForm(); }
+    catch (e) { $('#pt-err').textContent = e.message; } finally { btn.disabled = false; }
+  };
+}
+function bindPatternSection(w, read) {
+  if ($('#pt-add')) $('#pt-add').onclick = () => openPatternModal('', read);
+  app.querySelectorAll('[data-pt-edit]').forEach(el => el.onclick = () => openPatternModal(el.dataset.ptEdit, read));
+  const order = async (id, delta) => {
+    const ids = wpPatterns(w.workplaceId).filter(p => !p.shop).map(p => p.patternId), i = ids.indexOf(id);
+    if (i < 0 || i + delta < 0 || i + delta >= ids.length) return;
+    [ids[i], ids[i + delta]] = [ids[i + delta], ids[i]];
+    try { const r = await api('orderPatterns', { workplaceId: w.workplaceId, patternIds: ids }); S.patterns = r.patterns; read(); renderWorkplaceForm(); }
+    catch (e) { toast(e.message); }
+  };
+  app.querySelectorAll('[data-pt-up]').forEach(el => el.onclick = () => order(el.dataset.ptUp, -1));
+  app.querySelectorAll('[data-pt-down]').forEach(el => el.onclick = () => order(el.dataset.ptDown, 1));
 }
 
 function renderWorkplaceForm() {
@@ -902,14 +1506,17 @@ function renderWorkplaceForm() {
     '<div class="field"><label>明細に書かれる会社名<span class="hint">明細の判定に使う</span></label><input type="text" id="w-company" value="' + esc(w.companyName) + '" style="text-align:left"></div>' +
     '<div class="err" id="w-err"></div>' +
     '<div class="btn-row"><button class="btn btn-primary" id="w-save">保存する</button></div></div>' +
+    (w.workplaceId ? patternSectionHtml(w.workplaceId) : '') +
     (w.workplaceId ? '<div class="card"><div class="field"><label>このバイト先をやめた<span class="hint">オンにすると入力の候補に出なくなり、所得税は確定申告の対象として扱います</span></label><label class="switch"><input type="checkbox" id="w-quit"' + (w.active ? '' : ' checked') + '><span></span></label></div></div><div class="card">' + excludeField('w-excl', w.excluded, 'オンにすると、このバイト先の勤務・単発・明細をすべて、この画面の『目標まであと○円』の計算に入れません（記録は残ります）') + '</div>' : '');
 
   const read = () => {
     w.name = $('#w-name').value;
     [['closingDay', 'w-close'], ['payMonthOffset', 'w-pm'], ['payDay', 'w-pd'], ['payShift', 'w-ps'], ['companyName', 'w-company']].forEach(([k, id]) => w[k] = $('#' + id).value);
-    w.wages.forEach((v, i) => ['name', 'wage', 'start', 'end'].forEach(k => v[k] = $('#w-' + i + '-' + k).value));
+    w.wages.forEach((v, i) => ['name', 'wage', 'start', 'end'].forEach(k => v[k] = (k === 'start' || k === 'end') ? (timeValue('w-' + i + '-' + k) ?? $('#w-' + i + '-' + k).value) : $('#w-' + i + '-' + k).value));
   };
   app.querySelectorAll('input,select').forEach(el => el.addEventListener('input', read));
+  bindTimeFields(() => read());
+  if (w.workplaceId) bindPatternSection(w, read);
   const redraw = fn => { read(); fn(); renderWorkplaceForm(); };
   if ($('#w-add')) $('#w-add').onclick = () => redraw(() => w.wages.push({ name: '', wage: '', start: '', end: '', days: [], holiday: false }));
   app.querySelectorAll('[data-wage-toggle]').forEach(b => b.onclick = () => redraw(() => { const v = w.wages[Number(b.dataset.wageToggle)]; v.open = !v.open; }));
@@ -926,6 +1533,8 @@ function renderWorkplaceForm() {
     read();
     const btn = $('#w-save'); btn.disabled = true;
     try {
+      if (!validateTimeFields(w.wages.flatMap((v, i) => ['w-' + i + '-start', 'w-' + i + '-end']))) throw new Error('時刻の入れ方を確かめてください');
+      read();
       const r = await api('saveWorkplace', {
         workplaceId: w.workplaceId || '', name: w.name, wages: w.wages.map(({ name, wage, start, end, days, holiday }) => ({ name, wage, start, end, days, holiday })), overlap: w.overlap,
         closingDay: w.closingDay, payMonthOffset: w.payMonthOffset, payDay: w.payDay,
@@ -945,6 +1554,9 @@ function renderWorkplaceForm() {
     try { const r = await api('setWorkplaceActive', { workplaceId: w.workplaceId, active: !e.target.checked }); S.init.workplaces = r.workplaces; invalidate(); toast('変更しました'); }
     catch (err) { toast(err.message); e.target.checked = !e.target.checked; }
   };
+  if (w.workplaceId && !S.patterns && S.page === 'workplace') return loadPatterns().then(() => {
+    if (S.page === 'workplace' && S.editWp === w) { read(); renderWorkplaceForm(); }
+  }).catch(e => { toast(e.message); });
 }
 
 /* ====== 起動 ====== */
@@ -954,10 +1566,11 @@ function renderWorkplaceForm() {
     if (!LIFF.isLoggedIn()) { LIFF.login(); return; }
     S.init = await api('init');
     const t = S.init.today;
+    S.calYm = t.slice(0, 7);
     S.year = Number(t.slice(0, 4)); S.month = Number(t.slice(5, 7));
     const q = new URLSearchParams(location.search);
     const page = q.get('page');
-    go(['status', 'input', 'edit', 'settings'].includes(page) ? page : 'status');
+    go(['calendar', 'status', 'input', 'edit', 'settings'].includes(page) ? page : 'calendar');
   } catch (e) {
     app.innerHTML = '<div class="card"><b>起動できませんでした</b><p class="small muted">' + esc(e.message) + '</p><p class="tiny muted">LINEアプリから開いているか確認してください。</p></div>';
   }
