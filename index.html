@@ -868,16 +868,31 @@ function addCalendarDay(date) {
   S.editPlan = null; S.editShift = { kind: '時間', workplaceId: wp ? wp.workplaceId : '', date, start: '', end: '', breaks: '', dailyWage: '', transport: '', memo: '', shiftId: '' };
   S.back = 'calendar'; go('input');
 }
+let calOpening = false;
 async function openCalendarItem(p) {
+  if (calOpening) return;
+  calOpening = true;
+  const page = S.page; // 読み始めた画面から移っていたら、入力画面を開かない
+  let waited = false;
+  const wait = () => { waited = true; loading(); };
   try {
     S.back = 'calendar';
-    if (p.type === '予定') return await openPlan(p.id);
+    if (p.type === '予定') {
+      wait();
+      const plan = (await api('plan', { planId: p.id })).plan;
+      if (S.page !== page) return;
+      return showPlan(plan);
+    }
     const year = Number(p.date.slice(0, 4));
-    await loadStatus(year);
+    if (!findShift(p.id)) { wait(); await loadStatus(year); }
     if (!findShift(p.id)) await loadStatus(year + 1);
-    if (!findShift(p.id)) { toast('読み込めませんでした。もう一度お試しください'); return; }
+    if (S.page !== page) return;
+    if (!findShift(p.id)) throw new Error('not found');
     openShift(p.id);
-  } catch (e) { toast('読み込めませんでした。もう一度お試しください'); }
+  } catch (e) {
+    if (waited && S.page === page && page === 'calendar') { try { await renderCalendar(); if (S.calYm === p.date.slice(0, 7)) openCalendarDay(p.date); } catch (e2) { } }
+    toast('読み込めませんでした。もう一度お試しください');
+  } finally { calOpening = false; }
 }
 async function deleteCalendarPlan(date) {
   if (!confirm('この予定を消しますか？')) return;
@@ -1032,20 +1047,22 @@ function findShift(id) {
   return null;
 }
 function openShift(id) { S.editShift = findShift(id); S.editPlan = null; go('input'); }
-async function openPlan(id) {
-  const p = (await api('plan', { planId: id })).plan;
-  S.editPlan = Object.assign({}, p, { origStart: p.start, origEnd: p.end }); S.editShift = null; go('input');
+/** 予定の修正を開く。orig* は開いたときの値を残す */
+function showPlan(p) {
+  S.editPlan = Object.assign({}, p, { origDate: p.date, origStart: p.start, origEnd: p.end }); S.editShift = null; go('input');
 }
+async function openPlan(id) { showPlan((await api('plan', { planId: id })).plan); }
 
 async function renderInput() {
   const mode = S.editShift && S.editShift.shiftId ? 'shift' : S.editPlan && S.editPlan.planId ? 'plan' : 'new';
   const wps = S.init.workplaces.filter(w => w.active || (S.editShift && w.workplaceId === S.editShift.workplaceId) || (S.editPlan && w.workplaceId === S.editPlan.workplaceId));
   const s = mode === 'plan' ? S.editPlan : S.editShift;
+  const canActual = mode === 'plan' && s.state !== '実績あり' && (s.origDate || s.date) <= calDate(nowLocal());
   const today = S.init.today;
   const f = s ? {
     excluded: !!s.excluded, kind: s.kind, workplaceId: s.workplaceId, date: s.date,
     start: s.start ? (mode === 'plan' ? s.start : s.start.slice(11)) : '', end: s.end ? (mode === 'plan' ? s.end : s.end.slice(11)) : '',
-    breakMin: mode === 'plan' ? s.breakMin : s.breaks ? String(breakMinOf(s.breaks)) : (s.shiftId ? '0' : ''), dailyWage: s.dailyWage || '', transport: s.transport || '', memo: s.memo || '', payDate: mode === 'plan' ? s.payDateInput || '' : '',
+    breakMin: mode === 'plan' ? s.breakMin : s.breaks ? String(breakMinOf(s.breaks)) : (s.shiftId ? '0' : ''), dailyWage: s.dailyWage || '', transport: s.transport || '', memo: s.memo || '', payDate: s.payDateInput || '',
   } : { excluded: false, kind: '時間', workplaceId: (wps[0] || {}).workplaceId || '', date: today, start: '', end: '', breakMin: '', dailyWage: '', transport: '', memo: '', payDate: '' };
 
   if (!wps.length && f.kind === '時間' && mode !== 'plan') {
@@ -1060,7 +1077,7 @@ async function renderInput() {
 
   app.innerHTML =
     '<div class="top"><div class="top-row"><div style="width:40px"></div><div class="top-title" id="f-title">' + (mode === 'plan' ? '予定の修正' : mode === 'shift' ? '勤務の修正' : '勤務の入力') + '</div><div style="width:40px"></div></div></div>' +
-    '<div class="card">' + (mode === 'shift' && isPlanTime(s.date, f.start) ? '<div class="notice n-warn small">まだ始まっていない勤務の実績です。日付や時刻を直すか、削除して予定として入れ直してください</div>' : '') + '<div class="seg" id="kind"><button data-k="時間" class="' + (f.kind === '時間' ? 'on' : '') + '">時間で入力</button><button data-k="単発" class="' + (f.kind === '単発' ? 'on' : '') + '">単発（日給）</button></div>' +
+    '<div class="card">' + (mode === 'shift' && isPlanTime(s.date, f.start) && s.date !== calDate(nowLocal()) ? '<div class="notice n-warn small">まだ始まっていない勤務の実績です。日付や時刻を直すか、削除して予定として入れ直してください</div>' : '') + '<div class="seg" id="kind"><button data-k="時間" class="' + (f.kind === '時間' ? 'on' : '') + '">時間で入力</button><button data-k="単発" class="' + (f.kind === '単発' ? 'on' : '') + '">単発（日給）</button></div>' +
     '<div style="margin-top:6px">' +
     '<div class="field"><label>勤務先</label><select id="f-wp">' + wpOptions + '</select></div>' +
     '<div class="field"><label>勤務日</label><input type="date" id="f-date" value="' + esc(f.date) + '"></div>' +
@@ -1083,6 +1100,7 @@ async function renderInput() {
     '<div class="err" id="f-err"></div>' +
     '<div id="f-conflict" hidden></div>' +
     '<div class="btn-row"><button class="btn btn-primary" id="f-save">' + (mode !== 'new' ? '修正を保存' : '保存する') + '</button></div>' +
+    (canActual ? '<button class="btn btn-line" id="f-actual" style="margin-top:6px">実績を入れる</button><p class="tiny muted" style="margin:4px 0 0">予定の中身が入った状態で、勤務の入力を開きます</p>' : '') +
     (mode === 'plan' ? '<button class="btn btn-danger" id="f-del">この予定を消す</button>' : s && s.shiftId ? '<button class="btn btn-danger" id="f-del" style="margin-top:6px">この勤務を削除</button>' : '') +
     '</div>';
 
@@ -1094,7 +1112,8 @@ async function renderInput() {
   });
 
   const applyMode = () => {
-    const planned = mode === 'plan' || (mode === 'new' && isPlanTime($('#f-date').value, timeValue('f-start') || ''));
+    const fromPlanToday = mode === 'new' && !!(s && s.fromPlan) && $('#f-date').value === calDate(nowLocal());
+    const planned = mode === 'plan' || (mode === 'new' && !fromPlanToday && isPlanTime($('#f-date').value, timeValue('f-start') || ''));
     $('#f-title').textContent = mode === 'shift' ? '勤務の修正' : mode === 'plan' ? '予定の修正' : planned ? '予定の入力' : '勤務の入力';
     if ($('#f-plan-note')) $('#f-plan-note').hidden = !planned;
     $('#f-excl-wrap').hidden = planned;
@@ -1187,6 +1206,7 @@ async function renderInput() {
       if (!validateTimeFields(['f-start', 'f-end'])) throw new Error('時刻の入れ方を確かめてください');
       if (applyMode()) { await savePlan(val()); return; }
       const payload = val();
+      if (s && s.fromPlan) payload.fromPlan = true;
       if (S.back === 'calendar') payload.calendarYm = payload.date.slice(0, 7);
       const r = await api('saveShift', payload);
       invalidate(); if (r.calendar) S.cal[r.calendar.ym] = r.calendar; toast('保存しました（' + yen(r.pay) + '）');
@@ -1196,6 +1216,14 @@ async function renderInput() {
       else go('status', { tab: 'month', year: Number(d.slice(0, 4)), month: Number(d.slice(5, 7)) });
     } catch (e) { $('#f-err').textContent = e.message; applyMode(); }
     finally { btn.disabled = false; }
+  };
+  // 予定の入力中の値を、新しい勤務の入力へ写す
+  if ($('#f-actual')) $('#f-actual').onclick = () => {
+    const v = val();
+    S.editPlan = null;
+    S.editShift = { kind: v.kind, workplaceId: v.workplaceId, date: v.date, start: v.start ? v.date + ' ' + v.start : '', end: v.end ? v.date + ' ' + v.end : '',
+      breaks: v.breakMin !== '' ? v.breakMin + '分' : '', dailyWage: v.dailyWage, transport: v.transport, memo: v.memo, payDateInput: v.payDate, excluded: false, shiftId: '', fromPlan: true };
+    go('input');
   };
   if ($('#f-del')) $('#f-del').onclick = async () => {
     if (mode === 'plan') {
